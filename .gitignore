@@ -1,0 +1,24 @@
+# Data: raw and derived data are never committed (license terms; see DATA.md)
+data/raw/*
+data/interim/*
+data/processed/*
+!data/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Quarto
+report/_site/
+report/.quarto/
+/.quarto/
+
+# OS / editor
+.DS_Store
+.vscode/
+.claude/settings.local.json

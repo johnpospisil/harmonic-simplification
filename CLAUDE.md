@@ -1,0 +1,67 @@
+# CLAUDE.md — Harmonic Simplification (Project 18)
+
+Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working title: *Four Chords and the Truth*.
+
+## Working agreement
+- Work through the prompts below **one at a time, in order**. The user triggers each one (e.g. "do P05").
+- After each prompt: (1) list the **deliverables** (files created/changed, tests run with pass/fail counts, key numbers, figures), (2) give anything surprising in the data, (3) ask **clarifying questions** that affect the next prompt.
+- Mark finished prompts as `- [x] ✅ DONE! **Pxx: …** _Done YYYY-MM-DD: one-line result_`. Add "✅ DONE" to a phase heading once all its items are done.
+- Python via `uv`; package lives in `src/hs/`; tests in `tests/` (pytest). Raw data in `data/raw/` (gitignored), intermediate in `data/interim/`, final tables in `data/processed/` (parquet).
+- **Licensing:** never commit or publish raw Chordonomicon / McGill / chart data. Publish derived per-song measures only, subject to the license check in P02–P04.
+- Don't frame simpler as worse. Simplicity is a characteristic, not a judgement.
+
+## Decisions (2026-11-20)
+- **Git:** GitHub repo; commit after each completed prompt.
+- **Release dates (P09):** MusicBrainz API (1 req/s) on a subset only, meaning charted songs plus a stratified sample of ~20–50k. Use it to estimate how wrong the dates are, then correct or flag the rest. No full dump.
+- **Modeling (P13):** Python only (statsmodels MixedLM or variance-components equivalent; check fits on a subsample). No R.
+- **Explorer (P20):** Quarto + Observable JS, static, GitHub Pages.
+- **Chordonomicon license:** CC BY-NC 4.0, so non-commercial use with attribution only.
+
+## Data size estimates
+| Source | Download | Notes |
+|---|---|---|
+| Chordonomicon v2 | 264 MB CSV (~60–80 MB parquet) | ~666k songs; ~1–2 GB in pandas memory |
+| McGill Billboard | ~10–20 MB | ~890 songs, expert annotations |
+| Hot 100 history | ~20–30 MB | ~350k song-week rows (1958–present) |
+| MusicBrainz (API subset) | <100 MB cached JSON | 20–50k lookups ≈ 6–14 h at 1 req/s |
+| Derived `songs.parquet` | ~50–150 MB | one row per song, all measures |
+| **Total on disk** | **~0.5–1 GB** | Fine on a laptop; no cloud compute needed |
+
+## Prompts
+
+### Phase 0: Setup and data access
+- [x] ✅ DONE! **P01: Repo scaffold.** _Done 2026-11-20: uv/Py3.12 env, src/hs stubs, Makefile, 13 smoke tests + ruff pass, Quarto renders, private GitHub repo pushed._ `git init` + create GitHub repo, `uv` project (`pyproject.toml`, `uv.lock`), `src/hs/` layout from spec §7, `Makefile` targets (`data`, `build`, `models`, `figures`, `report`, `test`), ruff + pytest config, `.gitignore` for `data/`, stub `README.md` and `DATA.md`.
+- [ ] **P02: Chordonomicon ingest + license check.** `src/hs/ingest/chordonomicon.py`: download from Hugging Face, cache to `data/raw/`, write parquet. Profile fields (chords, section tags, genres, release date, Spotify IDs), null rates, year/genre coverage. Record license and source terms in `DATA.md`.
+- [ ] **P03: McGill Billboard ingest.** `src/hs/ingest/mcgill.py`: download annotations + metadata, parse into tidy song / section / chord tables with tonic, timing and chart dates. Record license in `DATA.md`.
+- [ ] **P04: Hot 100 ingest.** `src/hs/ingest/hot100.py`: weekly chart history → per-song summary (peak position, weeks on chart, first chart date). Record source and terms in `DATA.md`.
+
+### Phase 1: Chord grammar, key and Roman numerals
+- [ ] **P05: Chord parser.** `src/hs/build/parse_chords.py`: normalise Chordonomicon tokens and Harte (McGill) labels to `(root, quality, extensions, bass)`. Fixture-driven tests covering enharmonics, slash chords, sus/add/dim/aug/no-3rd, N.C. Report unparseable-token rate.
+- [ ] **P06: Key estimation + validation.** `src/hs/build/key_estimate.py`: Krumhansl–Schmuckler-style key fit from chord pitch-class profiles, with a confidence score. Validate on McGill tonics: exact accuracy and error types (relative, parallel, fifth). Choose a confidence cutoff.
+- [ ] **P07: Roman numerals.** `src/hs/build/roman.py`: transpose to tonic, emit Roman numerals (major/minor-aware, borrowed and secondary chords flagged), diatonic flag per chord. Day-one check: parse 100 random songs and eyeball them in a markdown table.
+
+### Phase 2: Measures and dataset build
+- [ ] **P08: Complexity measures.** `src/hs/build/measures.py`: distinct chords, non-diatonic share, transition entropy, conditional entropy of next chord given the previous two (with a length correction), compression ratio, share in the most common 4-chord loop, 7th/extended share. Pinned-value tests on toy progressions.
+- [ ] **P09: Release dates (MusicBrainz).** Fix reissue/compilation dates: use earliest MusicBrainz release date per recording where available; flag songs whose date is uncertain.
+- [ ] **P10: Dedup + quality filters.** Collapse duplicate tabs and covers of the same song; filter very short or broken progressions; document every filter and how many rows it drops.
+- [ ] **P11: Joins.** `src/hs/build/joins.py`: fuzzy title/artist matching to Hot 100 and to McGill, with a hand-checked sample to estimate precision. Output `data/processed/songs.parquet` (one row per song, all measures + metadata).
+
+### Phase 3: Analysis
+- [ ] **P12: EDA.** Distributions of each measure by decade and genre, coverage over time, correlations between measures. Short notebook or markdown summary with charts.
+- [ ] **P13: Trend models.** `src/hs/models/trends.py`: mixed-effects regression of each measure on release year (splines), genre and artist random effects. Hero chart v1 (conditional entropy by year, overall + within-genre).
+- [ ] **P14: Genre-mix decomposition.** `src/hs/models/decomposition.py`: shift-share split of the overall trend into within-genre change vs genre-mix change, by decade.
+- [ ] **P15: Loops and minor key.** Share of songs built mainly on one repeated 4-chord loop (incl. I–V–vi–IV and rotations) by decade; minor-key share over time vs Schellenberg & von Scheve (2012).
+- [ ] **P16: McGill validation.** Same measures on McGill; compare trends over the overlapping years and per-song agreement on matched songs (transcription-bias check).
+- [ ] **P17: Success analysis.** `src/hs/models/success.py`: within release-year cohorts, regress peak position / weeks on chart on complexity, with genre fixed effects.
+- [ ] **P18: Robustness.** Verse/chorus-only measures; reweighting by chart presence; excluding low-key-confidence songs; length controls. Summary table: does the headline survive each check?
+
+### Phase 4: Figures, explorer and write-up
+- [ ] **P19: Viz theme + final figures.** `src/hs/viz/theme.py`, `figures.py`: the six charts in spec §6, publication quality, colour-blind-safe.
+- [ ] **P20: Song explorer.** `app/`: search a song or artist, show its progression in Roman numerals and how its measures compare with its era. Uses derived data only.
+- [ ] **P21: Article.** `report/index.qmd`: visual-essay write-up with figures, methods, limitations, "what we won't claim".
+- [ ] **P22: Review + publish.** `make all` reproduces everything from scratch; README and DATA.md final; derived-measures release; theorist-review packet; distribution post drafts (spec §9).
+
+### Stretch (optional)
+- [ ] **S01:** Audio chord recognition on a sample to validate tabs.
+- [ ] **S02:** Melody complexity from Lakh MIDI.
+- [ ] **S03:** Artist harmonic fingerprints in the explorer.

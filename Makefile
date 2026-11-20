@@ -1,0 +1,38 @@
+.PHONY: all setup data build models figures report test lint clean
+
+PY := uv run python
+
+all: data build models figures report
+
+setup:
+	uv sync
+
+data:            ## P02–P04, P09: download raw sources
+	$(PY) -m hs.ingest.chordonomicon
+	$(PY) -m hs.ingest.mcgill
+	$(PY) -m hs.ingest.hot100
+
+build:           ## P05–P11: parse, key, roman, measures, joins
+	$(PY) -m hs.build.measures
+	$(PY) -m hs.build.joins
+
+models:          ## P13–P18
+	$(PY) -m hs.models.trends
+	$(PY) -m hs.models.decomposition
+	$(PY) -m hs.models.success
+
+figures:         ## P19
+	$(PY) -m hs.viz.figures
+
+report:          ## P21
+	quarto render report/
+
+test:
+	uv run pytest
+
+lint:
+	uv run ruff check src tests
+	uv run ruff format --check src tests
+
+clean:
+	rm -rf data/interim/* data/processed/* report/_site
