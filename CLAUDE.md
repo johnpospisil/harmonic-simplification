@@ -31,7 +31,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 
 ### Phase 0: Setup and data access
 - [x] ✅ DONE! **P01: Repo scaffold.** _Done 2026-11-20: uv/Py3.12 env, src/hs stubs, Makefile, 13 smoke tests + ruff pass, Quarto renders, private GitHub repo pushed._ `git init` + create GitHub repo, `uv` project (`pyproject.toml`, `uv.lock`), `src/hs/` layout from spec §7, `Makefile` targets (`data`, `build`, `models`, `figures`, `report`, `test`), ruff + pytest config, `.gitignore` for `data/`, stub `README.md` and `DATA.md`.
-- [ ] **P02: Chordonomicon ingest + license check.** `src/hs/ingest/chordonomicon.py`: download from Hugging Face, cache to `data/raw/`, write parquet. Profile fields (chords, section tags, genres, release date, Spotify IDs), null rates, year/genre coverage. Record license and source terms in `DATA.md`.
+- [x] ✅ DONE! **P02: Chordonomicon ingest + license check.** _Done 2026-11-20: 679,807 songs → 80 MB parquet + profile; CC BY-NC 4.0; no titles/artist names (Spotify IDs only); 62% dated._ `src/hs/ingest/chordonomicon.py`: download from Hugging Face, cache to `data/raw/`, write parquet. Profile fields (chords, section tags, genres, release date, Spotify IDs), null rates, year/genre coverage. Record license and source terms in `DATA.md`.
 - [ ] **P03: McGill Billboard ingest.** `src/hs/ingest/mcgill.py`: download annotations + metadata, parse into tidy song / section / chord tables with tonic, timing and chart dates. Record license in `DATA.md`.
 - [ ] **P04: Hot 100 ingest.** `src/hs/ingest/hot100.py`: weekly chart history → per-song summary (peak position, weeks on chart, first chart date). Record source and terms in `DATA.md`.
 
