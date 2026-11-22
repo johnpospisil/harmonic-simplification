@@ -184,9 +184,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--queries", type=Path)
     ap.add_argument("--spotify-artists", action="store_true")
+    ap.add_argument("--max-artists", type=int, default=None, help="top-N most prolific only")
     a = ap.parse_args()
     if a.spotify_artists:
-        _artists_main()
+        _artists_main(a.max_artists)
     if a.queries:
         run(pd.read_parquet(a.queries))
 
@@ -263,10 +264,10 @@ def spotify_artist_table() -> pd.DataFrame:
     return pd.read_sql("SELECT spotify_id, status, mbid, name, n_artists FROM spotify_artists", con)
 
 
-def _artists_main() -> None:
+def _artists_main(max_artists: int | None = None) -> None:
     df = pd.read_parquet("data/interim/chordonomicon.parquet", columns=["spotify_artist_id"])
     order = df["spotify_artist_id"].value_counts().index.tolist()  # most songs first
-    lookup_spotify_artists(order)
+    lookup_spotify_artists(order[:max_artists])
 
 
 if __name__ == "__main__":
