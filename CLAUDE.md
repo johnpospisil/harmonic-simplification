@@ -16,6 +16,9 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 - **Modeling (P13):** Python only (statsmodels MixedLM or variance-components equivalent; check fits on a subsample). No R.
 - **Explorer (P20):** Quarto + Observable JS, static, GitHub Pages.
 - **Chordonomicon license:** CC BY-NC 4.0, so non-commercial use with attribution only.
+- **Titles/artists (2026-11-20):** Chordonomicon has none. Fetch them from the **Spotify Web API** (`/tracks`, 50 IDs per call) using credentials in a gitignored `.env` (`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`). Do this in P09, alongside the MusicBrainz date work.
+- **Genres:** build our own genre groups from the Spotify sub-genres (adding R&B, gospel, prog, EDM and filling gaps in `main_genre`). Put it in P10 as a reviewable mapping file.
+- **Analysis window:** trend analysis covers **1955–2023**. Earlier songs stay in the data but are excluded from trends.
 
 ## Data size estimates
 | Source | Download | Notes |
@@ -32,7 +35,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 ### Phase 0: Setup and data access
 - [x] ✅ DONE! **P01: Repo scaffold.** _Done 2026-11-20: uv/Py3.12 env, src/hs stubs, Makefile, 13 smoke tests + ruff pass, Quarto renders, private GitHub repo pushed._ `git init` + create GitHub repo, `uv` project (`pyproject.toml`, `uv.lock`), `src/hs/` layout from spec §7, `Makefile` targets (`data`, `build`, `models`, `figures`, `report`, `test`), ruff + pytest config, `.gitignore` for `data/`, stub `README.md` and `DATA.md`.
 - [x] ✅ DONE! **P02: Chordonomicon ingest + license check.** _Done 2026-11-20: 679,807 songs → 80 MB parquet + profile; CC BY-NC 4.0; no titles/artist names (Spotify IDs only); 62% dated._ `src/hs/ingest/chordonomicon.py`: download from Hugging Face, cache to `data/raw/`, write parquet. Profile fields (chords, section tags, genres, release date, Spotify IDs), null rates, year/genre coverage. Record license and source terms in `DATA.md`.
-- [ ] **P03: McGill Billboard ingest.** `src/hs/ingest/mcgill.py`: download annotations + metadata, parse into tidy song / section / chord tables with tonic, timing and chart dates. Record license in `DATA.md`.
+- [x] ✅ DONE! **P03: McGill Billboard ingest.** _Done 2026-11-21: 890 annotations / 740 unique songs (1958–91) → songs/chords/sections parquet; CC0; tonic has no mode._ `src/hs/ingest/mcgill.py`: download annotations + metadata, parse into tidy song / section / chord tables with tonic, timing and chart dates. Record license in `DATA.md`.
 - [ ] **P04: Hot 100 ingest.** `src/hs/ingest/hot100.py`: weekly chart history → per-song summary (peak position, weeks on chart, first chart date). Record source and terms in `DATA.md`.
 
 ### Phase 1: Chord grammar, key and Roman numerals
@@ -42,7 +45,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 
 ### Phase 2: Measures and dataset build
 - [ ] **P08: Complexity measures.** `src/hs/build/measures.py`: distinct chords, non-diatonic share, transition entropy, conditional entropy of next chord given the previous two (with a length correction), compression ratio, share in the most common 4-chord loop, 7th/extended share. Pinned-value tests on toy progressions.
-- [ ] **P09: Release dates (MusicBrainz).** Fix reissue/compilation dates: use earliest MusicBrainz release date per recording where available; flag songs whose date is uncertain.
+- [ ] **P09: Titles + release dates (Spotify, MusicBrainz).** Fetch title/artist/album date from the Spotify API for all Spotify IDs. Fix reissue/compilation dates: use earliest MusicBrainz release date per recording where available; flag songs whose date is uncertain.
 - [ ] **P10: Dedup + quality filters.** Collapse duplicate tabs and covers of the same song; filter very short or broken progressions; document every filter and how many rows it drops.
 - [ ] **P11: Joins.** `src/hs/build/joins.py`: fuzzy title/artist matching to Hot 100 and to McGill, with a hand-checked sample to estimate precision. Output `data/processed/songs.parquet` (one row per song, all measures + metadata).
 

@@ -6,11 +6,13 @@ per-song measures may be published, and only where the source terms allow it.
 | Source | License / terms | Version / retrieved | Ingest | Notes |
 |---|---|---|---|---|
 | Chordonomicon (`ailsntua/Chordonomicon`, Hugging Face) | **CC BY-NC 4.0** (dataset card); attribution + non-commercial only | `chordonomicon_v2.csv`, HF revision `f3a8b678`, retrieved 2026-11-20 | `hs.ingest.chordonomicon` | Chords scraped from user-submitted tabs (Ultimate Guitar), so the underlying tab text may carry its own site terms. We publish derived measures only. |
-| McGill Billboard | TBD (P03) | TBD | `hs.ingest.mcgill` | Expert annotations, ~890 songs, 1958–1991 |
+| McGill Billboard (Burgoyne, Wild & Fujinaga) | **CC0**; project asks that public work cite Burgoyne et al. (2011) | billboard-2.0 SALAMI chords + index (Dropbox links on ddmal.ca), retrieved 2026-11-21 | `hs.ingest.mcgill` | Expert annotations, 890 files / 740 unique songs, 1958–1991 |
 | Billboard Hot 100 history | TBD (P04) | TBD | `hs.ingest.hot100` | Community dataset |
 | MusicBrainz | CC0 (core data) | TBD (P09) | TBD | API subset, 1 req/s |
 
 ## Citation
+
+Burgoyne, J. A., Wild, J., & Fujinaga, I. (2011). An Expert Ground Truth Set for Audio Chord Recognition and Music Analysis. *ISMIR 2011*.
 
 Kantarelis, S. et al. (2024). *Chordonomicon: A Dataset of 666,000 Songs and their Chord Progressions.*
 
@@ -26,3 +28,14 @@ Profile: `data/interim/chordonomicon_profile.json`. Parquet: `data/interim/chord
 - **Chords:** median 71 chord tokens per song (1st–99th pct 10–201). 58% have section tags (verse, chorus, intro, outro, bridge, instrumental, interlude, solo). Vocabulary is 4,314 distinct tokens. Sharps are spelled `s` (`Fs`, `Csmin`); qualities are `min`, `7`, `maj7`, `sus4`, `add9`, `add13`, `no3d`, with slash bass (`A/Cs`).
 - **Duplicates:** 9,961 repeated Spotify song IDs, 2,608 identical chord strings (handled in P10).
 - **Genres:** `main_genre` has 12 values (pop, rock, country, alternative, pop rock, punk, metal, rap, soul, jazz, reggae, electronic). No R&B, gospel, prog or EDM as top-level genres, so those must be derived from `spotify_genres` (sub-genres).
+
+## McGill Billboard notes (P03 profile)
+
+Project page: https://ddmal.ca/research/The_McGill_Billboard_Project_(Chord_Analysis_Dataset)/ (the old ddmal.music.mcgill.ca URL is a 404).
+Tables: `data/interim/mcgill_{songs,chords,sections}.parquet`; profile `mcgill_profile.json`.
+
+- **Index:** 1,300 random chart samples; 890 annotated (the rest have blank titles). **740 unique songs**; 131 songs were sampled on more than one chart date (`is_duplicate`, `canonical_id`). Use canonical rows only.
+- **Chart years:** 1958–1991. Annotated per decade: 1950s 27, 60s 252, 70s 316, 80s 252, 90s 43. The index also gives `peak_rank` and `weeks_on_chart`.
+- **Tonic only, no mode.** `# tonic:` gives a pitch class. Major/minor must be inferred (e.g. tonic-chord quality) for P06 validation. 82 songs change key mid-song; each chord event carries the tonic in force at that point.
+- **Chords:** 115,730 chord events (excluding N/&pause), 974 distinct Harte labels, median 120 per song. `.` beats are folded into the previous chord's `beats`; `xN` repeats are expanded; times are interpolated within each line (`start_s`, `dur_s`).
+- **Sections:** verse/chorus/intro/bridge/solo/interlude/outro/trans/pre-chorus… (note `prechorus` vs `pre-chorus`, `trans` vs `transition` to normalise later).
