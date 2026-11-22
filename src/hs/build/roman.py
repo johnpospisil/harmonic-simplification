@@ -5,8 +5,8 @@ minor keys read i, ii°, bIII, iv, v/V, bVI, bVII (theorist convention). Case sh
 (upper = major/aug/sus/power, lower = minor/dim).
 
 Category, first match wins:
-1. ``diatonic``: chord tones (triad + seventh) fit the key's scale. Minor keys accept natural
-   or harmonic minor, so V and vii° are diatonic.
+1. ``diatonic``: triad tones fit the key's scale (sevenths ignored, so blues I7/IV7 count).
+   Minor keys accept natural or harmonic minor, so V and vii° are diatonic.
 2. ``secondary``: a non-diatonic major or dominant-7th chord whose root falls a fifth to the
    next chord, when that next chord is diatonic and not the tonic (e.g. A7 → Dm in C = V7/ii).
 3. ``borrowed``: chord tones fit the parallel mode (major key ← natural minor; minor key ← major).
@@ -43,11 +43,11 @@ SUFFIX = {
 
 
 def _core_intervals(c: Chord, tonic: int) -> frozenset[int]:
-    """Triad + seventh tones relative to the tonic (extensions and bass ignored)."""
+    """Triad tones relative to the tonic. Sevenths, extensions and bass are ignored, so blues
+    I7/IV7 count as diatonic (decision 2026-11-22); sevenths are measured separately."""
     third = {"maj": 4, "aug": 4, "min": 3, "dim": 3, "sus4": 5, "sus2": 2}.get(c.triad)
     fifth = {"dim": 6, "aug": 8}.get(c.triad, 7)
-    sev = {"b7": 10, "7": 11, "bb7": 9}.get(c.seventh or "")
-    ivs = {0, fifth} | ({third} if third is not None else set()) | ({sev} if sev else set())
+    ivs = {0, fifth} | ({third} if third is not None else set())
     return frozenset((c.root - tonic + i) % 12 for i in ivs)
 
 

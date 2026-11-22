@@ -55,7 +55,20 @@ def test_secondary_dominants():
     assert rn("C A7 Dmin G7 C", C, "major")[1] == ("V7/ii", "secondary")
     assert rn("C D G C", C, "major")[1] == ("V/V", "secondary")
     assert rn("C E Amin", C, "major")[1] == ("V/vi", "secondary")
-    assert rn("C C7 F", C, "major")[1] == ("V7/IV", "secondary")
+    assert rn("C Fs7 Bmin", C, "major")[1][1] != "secondary"  # B minor is not diatonic in C
+
+
+def test_blues_sevenths_are_diatonic():
+    # sevenths are ignored for the category: blues I7 / IV7 are diatonic
+    assert rn("C7 F7 C7 G7 F7 C7", C, "major") == [
+        ("I7", "diatonic"),
+        ("IV7", "diatonic"),
+        ("I7", "diatonic"),
+        ("V7", "diatonic"),
+        ("IV7", "diatonic"),
+        ("I7", "diatonic"),
+    ]
+    assert rn("C C7 F", C, "major")[1] == ("I7", "diatonic")
 
 
 def test_not_secondary_when_no_resolution():
