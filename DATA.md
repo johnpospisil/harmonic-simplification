@@ -7,7 +7,7 @@ per-song measures may be published, and only where the source terms allow it.
 |---|---|---|---|---|
 | Chordonomicon (`ailsntua/Chordonomicon`, Hugging Face) | **CC BY-NC 4.0** (dataset card); attribution + non-commercial only | `chordonomicon_v2.csv`, HF revision `f3a8b678`, retrieved 2026-11-20 | `hs.ingest.chordonomicon` | Chords scraped from user-submitted tabs (Ultimate Guitar), so the underlying tab text may carry its own site terms. We publish derived measures only. |
 | McGill Billboard (Burgoyne, Wild & Fujinaga) | **CC0**; project asks that public work cite Burgoyne et al. (2011) | billboard-2.0 SALAMI chords + index (Dropbox links on ddmal.ca), retrieved 2026-11-21 | `hs.ingest.mcgill` | Expert annotations, 890 files / 740 unique songs, 1958–1991 |
-| Billboard Hot 100 history | TBD (P04) | TBD | `hs.ingest.hot100` | Community dataset |
+| Billboard Hot 100 history (`mhollingshead/billboard-hot-100`, GitHub) | **No license file.** Chart positions are Billboard's; used for matching/analysis only, raw rows never redistributed | `all.json`, retrieved 2026-11-21 (repo updated daily) | `hs.ingest.hot100` | 3,564 weekly charts, 1958-08-04 → 2026-11-21 |
 | MusicBrainz | CC0 (core data) | TBD (P09) | TBD | API subset, 1 req/s |
 
 ## Citation
@@ -39,3 +39,13 @@ Tables: `data/interim/mcgill_{songs,chords,sections}.parquet`; profile `mcgill_p
 - **Tonic only, no mode.** `# tonic:` gives a pitch class. Major/minor must be inferred (e.g. tonic-chord quality) for P06 validation. 82 songs change key mid-song; each chord event carries the tonic in force at that point.
 - **Chords:** 115,730 chord events (excluding N/&pause), 974 distinct Harte labels, median 120 per song. `.` beats are folded into the previous chord's `beats`; `xN` repeats are expanded; times are interpolated within each line (`start_s`, `dur_s`).
 - **Sections:** verse/chorus/intro/bridge/solo/interlude/outro/trans/pre-chorus… (note `prechorus` vs `pre-chorus`, `trans` vs `transition` to normalise later).
+
+## Hot 100 notes (P04 profile)
+
+Tables: `data/interim/hot100_{weekly,songs,artists}.parquet`; profile `hot100_profile.json`.
+
+- **356,387 song-week rows** over 3,564 weeks (13 weeks have 99 entries; one 12-day gap in 1962 when the publication day changed).
+- **32,772 charting songs** (keyed by normalised title + credit). By decade of first entry: 1950s 925 (from Aug 1958) · 60s 6,850 · 70s 5,296 · 80s 4,113 · 90s 3,422 · 00s 3,418 · 10s 4,430 · 20s 4,318. 1,195 number ones; median 9 weeks on chart; 2,855 songs re-entered after dropping off (e.g. holiday songs).
+- **Peak and weeks are recomputed** from the weekly rows (`peak`, `weeks`), not taken from Billboard's running fields.
+- **Artist candidates:** 11,314 distinct credits → 13,925 normalised name candidates (full credit, primary artist, and pieces split on featuring/with/&/and/x/,). Ambiguous splits (e.g. "Earth, Wind & Fire" → "earth") stay as lower-ranked candidates; P09/P11 matching prefers the full credit.
+- **Title normalisation** (`hs.textnorm.norm_title`) drops version suffixes (`- Remastered 2009`, `(Live)`, `(From "…")`, `(feat. …)`). It also drops a few real bracketed title parts like "(With You)", but it is applied the same way on both sides of every match.
