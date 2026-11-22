@@ -1,4 +1,4 @@
-.PHONY: all setup data build models figures report test lint clean
+.PHONY: all setup data build models figures report test lint clean progress
 
 PY := uv run python
 
@@ -36,3 +36,6 @@ lint:
 
 clean:
 	rm -rf data/interim/* data/processed/* report/_site
+
+progress:        ## live progress bars for the P09 API jobs (Ctrl-C to quit)
+	uv run python -m hs.progress
