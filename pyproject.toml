@@ -23,6 +23,7 @@ dev = [
     "pytest>=8",
     "ruff>=0.6",
     "jupyter>=1.1",
+    "music21>=10.5.2",
 ]
 
 [build-system]

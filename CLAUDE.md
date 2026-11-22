@@ -18,6 +18,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 - **Chordonomicon license:** CC BY-NC 4.0, so non-commercial use with attribution only.
 - **Titles/artists (2026-11-20):** Chordonomicon has none. Fetch them from the **Spotify Web API** (`/tracks`, 50 IDs per call) using credentials in a gitignored `.env` (`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`). Do this in P09, alongside the MusicBrainz date work.
 - **Spotify batch blocked (2026-11-21):** `/tracks?ids=` returns 403 for our dev-mode app, but single `/tracks/{id}` works. P09 is **artists-first**: look up all unique Spotify artist IDs, match names to Hot 100 artists, then single-track lookups only for charted artists plus a random sample. Cache every request so the job can resume; back off on 429 `Retry-After`.
+- **Chord parsing (2026-11-21):** our own lightweight parser (not music21; checked against fixtures plus a music21 sample). Power chords (`5`, `no3d`) are their own `power` class: in key by root, ignored for mode. Keep full detail (`label_full`) for vocabulary and extended-chord share; predictability and loop measures use `label_simple` (triad class + 7th type).
 - **Genres:** build our own genre groups from the Spotify sub-genres (adding R&B, gospel, prog, EDM and filling gaps in `main_genre`). Put it in P10 as a reviewable mapping file.
 - **Analysis window:** trend analysis covers **1955–2023**. Earlier songs stay in the data but are excluded from trends.
 
@@ -40,7 +41,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 - [x] ✅ DONE! **P04: Hot 100 ingest.** _Done 2026-11-21: 356k song-weeks (1958–2026) → 32,772 songs + 13,925 artist-name candidates; shared `hs.textnorm` matching helpers._ `src/hs/ingest/hot100.py`: weekly chart history → per-song summary (peak position, weeks on chart, first chart date). Record source and terms in `DATA.md`.
 
 ### Phase 1: Chord grammar, key and Roman numerals
-- [ ] **P05: Chord parser.** `src/hs/build/parse_chords.py`: normalise Chordonomicon tokens and Harte (McGill) labels to `(root, quality, extensions, bass)`. Fixture-driven tests covering enharmonics, slash chords, sus/add/dim/aug/no-3rd, N.C. Report unparseable-token rate.
+- [x] ✅ DONE! **P05: Chord parser.** _Done 2026-11-21: one parser for both grammars; 1/52M Chordonomicon tokens and 0 McGill labels unparsed; matches music21; 128 tests pass._ `src/hs/build/parse_chords.py`: normalise Chordonomicon tokens and Harte (McGill) labels to `(root, quality, extensions, bass)`. Fixture-driven tests covering enharmonics, slash chords, sus/add/dim/aug/no-3rd, N.C. Report unparseable-token rate.
 - [ ] **P06: Key estimation + validation.** `src/hs/build/key_estimate.py`: Krumhansl–Schmuckler-style key fit from chord pitch-class profiles, with a confidence score. Validate on McGill tonics: exact accuracy and error types (relative, parallel, fifth). Choose a confidence cutoff.
 - [ ] **P07: Roman numerals.** `src/hs/build/roman.py`: transpose to tonic, emit Roman numerals (major/minor-aware, borrowed and secondary chords flagged), diatonic flag per chord. Day-one check: parse 100 random songs and eyeball them in a markdown table.
 

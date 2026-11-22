@@ -49,3 +49,13 @@ Tables: `data/interim/hot100_{weekly,songs,artists}.parquet`; profile `hot100_pr
 - **Peak and weeks are recomputed** from the weekly rows (`peak`, `weeks`), not taken from Billboard's running fields.
 - **Artist candidates:** 11,314 distinct credits → 13,925 normalised name candidates (full credit, primary artist, and pieces split on featuring/with/&/and/x/,). Ambiguous splits (e.g. "Earth, Wind & Fire" → "earth") stay as lower-ranked candidates; P09/P11 matching prefers the full credit.
 - **Title normalisation** (`hs.textnorm.norm_title`) drops version suffixes (`- Remastered 2009`, `(Live)`, `(From "…")`, `(feat. …)`). It also drops a few real bracketed title parts like "(With You)", but it is applied the same way on both sides of every match.
+
+## Chord parsing notes (P05)
+
+Parser: `hs.build.parse_chords` (both grammars → one interval-set representation). Report: `data/interim/parse_report.json`.
+
+- **Chordonomicon:** 51,994,634 chord tokens, 4,314 distinct, 58 suffixes, all mapped explicitly. Only **1 token unparsed** (`sC`). Sharps are `s`, so `Csus4` = C sus4 while `Cssus4` = C# sus4. About 450k sus tokens would be misread as sharps without this rule. Sixth chords are written `add13` (`Gadd13` = G6). 1,563 tokens end in a bare `/` with no bass; it's ignored.
+- **McGill:** 115,730 chord events, 974 distinct Harte labels, **0 unparsed**.
+- **Cross-check:** pitch-class sets match music21 for the 21 most common suffixes in all 12 roots, plus slash-bass cases.
+- **Triad mix:** Chordonomicon maj 71.2%, min 25.7%, power 1.4%, sus4 0.9%. McGill maj 69.7%, min 22.1%, power 4.3%, sus4 3.0%. Tabs show fewer power and sus chords; to be tested in P16 (different eras).
+- **Label granularity:** 3,126 distinct full labels (with extensions and bass) → 211 distinct root + simple labels. 9.4% of Chordonomicon chords are extended (have a 7th or colour tone).
