@@ -10,6 +10,7 @@ from hs.textnorm import artist_candidates, norm, norm_title, primary_artist
         ("Beyoncé", "beyonce"),
         ("Simon & Garfunkel", "simon and garfunkel"),
         ("Guns N' Roses", "guns n roses"),
+        ("You\u2019ve Got a Friend", "youve got a friend"),
         ("Ke$ha", "kesha"),
         ("  AC/DC ", "ac dc"),
         (None, ""),

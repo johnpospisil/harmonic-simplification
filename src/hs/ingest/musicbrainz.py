@@ -1,0 +1,180 @@
+"""MusicBrainz recording search: earliest first-release date for a (title, artist) pair.
+
+Policy: ≤ 1 request/second, identifying User-Agent with the project URL as contact (approved
+by the user 2026-11-22). Every response is cached in ``data/raw/musicbrainz/cache.sqlite``
+keyed by the query, so jobs resume.
+
+A recording counts as the same song when its normalised title (version suffixes like
+'- Remastered' or '(Live)' dropped) equals ours and one of its credited artists matches one of
+ours. Among matches we keep the earliest ``first-release-date``, so a 2011 remaster traces back
+to its 1971 original.
+
+Usage: ``uv run python -m hs.ingest.musicbrainz --queries QUERIES.parquet``
+(parquet with columns key, title, artist)
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sqlite3
+import time
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+from hs.textnorm import artist_candidates, norm, norm_title
+
+API = "https://musicbrainz.org/ws/2/recording"
+USER_AGENT = (
+    "harmonic-simplification/0.1 ( https://github.com/johnpospisil/harmonic-simplification )"
+)
+CACHE = Path("data/raw/musicbrainz/cache.sqlite")
+MIN_INTERVAL = 1.1
+PAGE = 100
+MAX_PAGES = 3  # famous songs have hundreds of recordings; the original may be past page 1
+
+
+def _lucene_escape(s: str) -> str:
+    out = []
+    for ch in s:
+        if ch in '+-&|!(){}[]^"~*?:\\/':
+            out.append("\\" + ch)
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def build_query(title: str, artist: str) -> str:
+    # search on the cleaned title so remaster/live suffixes don't block the original
+    t = _lucene_escape(title_core(title))
+    a = _lucene_escape(artist)
+    return f'recording:"{t}" AND artist:"{a}" AND status:official AND video:false'
+
+
+def title_core(title: str) -> str:
+    """Original title text with version suffixes removed (keeps capitalisation/punctuation)."""
+    from hs.textnorm import TITLE_JUNK_RE
+
+    return TITLE_JUNK_RE.sub("", title).strip() or title
+
+
+def open_cache(path: Path | None = None) -> sqlite3.Connection:
+    path = path or CACHE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(path)
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS responses (query TEXT PRIMARY KEY, status INTEGER, body TEXT, "
+        "fetched_at REAL)"
+    )
+    return con
+
+
+def earliest_match(body: dict | None, title: str, artist: str) -> dict:
+    """Pick the earliest first-release-date among matching recordings in a search response."""
+    out = {"mb_date": None, "mb_n_matches": 0, "mb_recording_id": None}
+    if not body:
+        return out
+    want_t = norm_title(title)
+    want_a = set(artist_candidates(artist))
+    best = None
+    for rec in body.get("recordings", []):
+        if norm_title(rec.get("title", "")) != want_t:
+            continue
+        credits = {
+            norm(c.get("name", "")) for c in rec.get("artist-credit", []) if isinstance(c, dict)
+        }
+        credits |= {norm(c["artist"]["name"]) for c in rec.get("artist-credit", [])
+                    if isinstance(c, dict) and "artist" in c}  # fmt: skip
+        if not credits & want_a:
+            continue
+        out["mb_n_matches"] += 1
+        dates = [rec.get("first-release-date")] + [r.get("date") for r in rec.get("releases", [])]
+        for d in dates:
+            if d and (best is None or d < best[0]):
+                best = (d, rec.get("id"))
+    if best:
+        out["mb_date"], out["mb_recording_id"] = best
+    return out
+
+
+def run(queries: pd.DataFrame, log_every: int = 200) -> None:
+    con = open_cache()
+    done = {r[0] for r in con.execute("SELECT query FROM responses WHERE status IN (200, 404)")}
+    q = queries.assign(
+        query=[build_query(t, a) for t, a in zip(queries["title"], queries["artist"], strict=True)]
+    )
+    todo = q[~q["query"].isin(done)].drop_duplicates("query")
+    print(f"musicbrainz: {len(done):,} cached, {len(todo):,} to fetch", flush=True)
+    sess = requests.Session()
+    sess.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json"})
+    t0, last = time.time(), 0.0
+    for n, query in enumerate(todo["query"], 1):
+        recordings, status, offset, total = [], None, 0, None
+        while offset == 0 or (offset < min(total or 0, PAGE * MAX_PAGES)):
+            body, status = None, -1
+            for attempt in range(6):
+                wait = MIN_INTERVAL - (time.time() - last)
+                if wait > 0:
+                    time.sleep(wait)
+                last = time.time()
+                try:
+                    r = sess.get(
+                        API,
+                        params={"query": query, "fmt": "json", "limit": PAGE, "offset": offset},
+                        timeout=30,
+                    )
+                except requests.RequestException:
+                    time.sleep(2**attempt)
+                    continue
+                if r.status_code in (429, 503):  # MusicBrainz rate limiting
+                    time.sleep(2 ** (attempt + 1))
+                    continue
+                status = r.status_code
+                body = r.json() if r.ok else None
+                break
+            if body is None:
+                break
+            total = body.get("count", 0)
+            recordings.extend(body.get("recordings", []))
+            offset += PAGE
+        if status != -1:
+            merged = {"count": total, "recordings": recordings} if status == 200 else None
+            con.execute(
+                "INSERT OR REPLACE INTO responses VALUES (?,?,?,?)",
+                (query, status, json.dumps(merged) if merged else None, time.time()),
+            )
+        if n % 25 == 0:
+            con.commit()
+        if n % log_every == 0:
+            rate = n / (time.time() - t0)
+            print(
+                f"  {n:,}/{len(todo):,}  {rate:.2f}/s  ETA {(len(todo) - n) / rate / 3600:.1f}h",
+                flush=True,
+            )
+    con.commit()
+    print("musicbrainz: finished", flush=True)
+
+
+def results(queries: pd.DataFrame) -> pd.DataFrame:
+    """Join cached responses back to queries -> key, mb_date, mb_n_matches, mb_recording_id."""
+    con = open_cache()
+    rows = []
+    for key, t, a in zip(queries["key"], queries["title"], queries["artist"], strict=True):
+        hit = con.execute(
+            "SELECT body FROM responses WHERE query=?", (build_query(t, a),)
+        ).fetchone()
+        body = json.loads(hit[0]) if hit and hit[0] else None
+        rows.append({"key": key, "mb_looked_up": hit is not None, **earliest_match(body, t, a)})
+    return pd.DataFrame(rows)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--queries", type=Path, required=True)
+    run(pd.read_parquet(ap.parse_args().queries))
+
+
+if __name__ == "__main__":
+    main()
