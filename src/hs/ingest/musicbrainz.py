@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
 import sqlite3
 import time
 from pathlib import Path
@@ -34,6 +35,15 @@ CACHE = Path("data/raw/musicbrainz/cache.sqlite")
 MIN_INTERVAL = 1.1
 PAGE = 100
 MAX_PAGES = 3  # famous songs have hundreds of recordings; the original may be past page 1
+
+
+def _busy_wait(r: requests.Response, attempt: int) -> None:
+    """Honour Retry-After (MusicBrainz usually sends 1 s); only escalate after repeated tries."""
+    try:
+        wait = float(r.headers.get("Retry-After", 1))
+    except ValueError:
+        wait = 1.0
+    time.sleep(wait + random.uniform(0, 0.5) + (2**attempt if attempt >= 4 else 0))
 
 
 def _lucene_escape(s: str) -> str:
@@ -114,7 +124,7 @@ def run(queries: pd.DataFrame, log_every: int = 200) -> None:
         recordings, status, offset, total = [], None, 0, None
         while offset == 0 or (offset < min(total or 0, PAGE * MAX_PAGES)):
             body, status = None, -1
-            for attempt in range(6):
+            for attempt in range(10):
                 wait = MIN_INTERVAL - (time.time() - last)
                 if wait > 0:
                     time.sleep(wait)
@@ -128,8 +138,8 @@ def run(queries: pd.DataFrame, log_every: int = 200) -> None:
                 except requests.RequestException:
                     time.sleep(2**attempt)
                     continue
-                if r.status_code in (429, 503):  # MusicBrainz rate limiting
-                    time.sleep(2 ** (attempt + 1))
+                if r.status_code in (429, 503):  # MusicBrainz busy / rate limiting
+                    _busy_wait(r, attempt)
                     continue
                 status = r.status_code
                 body = r.json() if r.ok else None
@@ -172,8 +182,91 @@ def results(queries: pd.DataFrame) -> pd.DataFrame:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--queries", type=Path, required=True)
-    run(pd.read_parquet(ap.parse_args().queries))
+    ap.add_argument("--queries", type=Path)
+    ap.add_argument("--spotify-artists", action="store_true")
+    a = ap.parse_args()
+    if a.spotify_artists:
+        _artists_main()
+    if a.queries:
+        run(pd.read_parquet(a.queries))
+
+
+# ---------------------------------------------------------------- Spotify artist ID -> MB artist
+
+URL_API = "https://musicbrainz.org/ws/2/url"
+
+
+def _open_url_cache() -> sqlite3.Connection:
+    con = open_cache()
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS spotify_artists (spotify_id TEXT PRIMARY KEY, status INTEGER, "
+        "mbid TEXT, name TEXT, n_artists INTEGER, fetched_at REAL)"
+    )
+    return con
+
+
+def lookup_spotify_artists(ids: list[str], log_every: int = 500) -> None:
+    """Resolve Spotify artist IDs to MusicBrainz artists via MB's stored Spotify URLs."""
+    con = _open_url_cache()
+    done = {
+        r[0]
+        for r in con.execute("SELECT spotify_id FROM spotify_artists WHERE status IN (200, 404)")
+    }
+    todo = [i for i in dict.fromkeys(ids) if i and i not in done]
+    print(f"mb spotify-artists: {len(done):,} cached, {len(todo):,} to fetch", flush=True)
+    sess = requests.Session()
+    sess.headers.update({"User-Agent": USER_AGENT, "Accept": "application/json"})
+    t0, last, hits = time.time(), 0.0, 0
+    for n, sid in enumerate(todo, 1):
+        for attempt in range(10):
+            wait = MIN_INTERVAL - (time.time() - last)
+            if wait > 0:
+                time.sleep(wait)
+            last = time.time()
+            try:
+                r = sess.get(
+                    URL_API,
+                    params={"resource": f"https://open.spotify.com/artist/{sid}",
+                            "inc": "artist-rels", "fmt": "json"},
+                    timeout=30,
+                )  # fmt: skip
+            except requests.RequestException:
+                time.sleep(2**attempt)
+                continue
+            if r.status_code in (429, 503):  # MusicBrainz busy / rate limiting
+                _busy_wait(r, attempt)
+                continue
+            mbid = name = None
+            arts = []
+            if r.ok:
+                arts = [x["artist"] for x in r.json().get("relations", []) if "artist" in x]
+                if arts:
+                    mbid, name = arts[0]["id"], arts[0]["name"]
+                    hits += 1
+            con.execute(
+                "INSERT OR REPLACE INTO spotify_artists VALUES (?,?,?,?,?,?)",
+                (sid, r.status_code, mbid, name, len(arts), time.time()),
+            )
+            break
+        if n % 25 == 0:
+            con.commit()
+        if n % log_every == 0:
+            rate = n / (time.time() - t0)
+            print(f"  {n:,}/{len(todo):,}  hits {hits / n:.0%}  {rate:.2f}/s  "
+                  f"ETA {(len(todo) - n) / rate / 3600:.1f}h", flush=True)  # fmt: skip
+    con.commit()
+    print("mb spotify-artists: finished", flush=True)
+
+
+def spotify_artist_table() -> pd.DataFrame:
+    con = _open_url_cache()
+    return pd.read_sql("SELECT spotify_id, status, mbid, name, n_artists FROM spotify_artists", con)
+
+
+def _artists_main() -> None:
+    df = pd.read_parquet("data/interim/chordonomicon.parquet", columns=["spotify_artist_id"])
+    order = df["spotify_artist_id"].value_counts().index.tolist()  # most songs first
+    lookup_spotify_artists(order)
 
 
 if __name__ == "__main__":
