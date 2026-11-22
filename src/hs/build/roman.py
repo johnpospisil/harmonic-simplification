@@ -20,7 +20,7 @@ from __future__ import annotations
 import json
 import random
 import re
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import pandas as pd
@@ -71,7 +71,7 @@ def _is_borrowed(c: Chord, tonic: int, mode: str) -> bool:
     return tones <= (NAT_MINOR if mode == "major" else MAJOR)
 
 
-@lru_cache(maxsize=None)
+@cache
 def _base(c: Chord, tonic: int, mode: str) -> tuple[str, bool, bool]:
     return numeral(c, tonic), is_diatonic(c, tonic, mode), _is_borrowed(c, tonic, mode)
 
@@ -140,7 +140,7 @@ def build_chordonomicon() -> pd.DataFrame:
 
 
 def build_mcgill() -> pd.DataFrame:
-    """McGill numerals using the annotated (local) tonic and the inferred mode (ambiguous → major)."""
+    """McGill numerals from the annotated local tonic and inferred mode (ambiguous → major)."""
     from hs.build.key_estimate import NOTE_PC, mcgill_truth
 
     truth, _, _ = mcgill_truth()

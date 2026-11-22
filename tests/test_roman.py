@@ -69,3 +69,9 @@ def test_not_secondary_when_no_resolution():
 def test_chromatic():
     assert rn("C Fs C", C, "major")[1] == ("#IV", "chromatic")
     assert rn("C Db C", C, "major")[1] == ("bII", "chromatic")  # Neapolitan: Db is not in C minor
+
+
+def test_song_roman_keeps_sections_and_codes():
+    rn_str, cats = song_roman("<intro_1> C G <chorus_1> Amin F Bb", C, "major")
+    assert rn_str == "<intro> I V <chorus> vi IV bVII"
+    assert cats == "ddddb"
