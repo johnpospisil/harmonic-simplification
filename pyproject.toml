@@ -15,6 +15,7 @@ dependencies = [
     "requests>=2.32",
     "rapidfuzz>=3.9",
     "tqdm>=4.66",
+    "python-dotenv>=1.2.4",
 ]
 
 [dependency-groups]
