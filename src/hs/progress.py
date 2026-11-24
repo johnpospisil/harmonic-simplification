@@ -33,6 +33,7 @@ class Stage:
     total: int | None = None
     hits: int | None = None
     recent: int = 0  # rows fetched in the last RATE_WINDOW_S
+    span: float = RATE_WINDOW_S  # seconds the recent count covers (shorter for a new job)
     note: str = ""
 
 
@@ -46,10 +47,21 @@ def _ro(path: Path) -> sqlite3.Connection | None:
 
 
 def _q(con: sqlite3.Connection, sql: str, *args) -> int:
-    try:
-        return con.execute(sql, args).fetchone()[0] or 0
-    except sqlite3.Error:  # table not created yet
-        return 0
+    for _ in range(5):  # the job briefly locks the file while committing
+        try:
+            return con.execute(sql, args).fetchone()[0] or 0
+        except sqlite3.OperationalError as e:
+            if "locked" not in str(e) and "busy" not in str(e):
+                return 0  # table not created yet
+            time.sleep(0.2)
+    return 0
+
+
+def _span(con: sqlite3.Connection, table: str, now: float) -> float:
+    """Window for the recent rate: 10 min, or since the job's first row if it is newer."""
+    sql = f"SELECT MIN(fetched_at) FROM {table} WHERE fetched_at > ?"
+    first = _q(con, sql, now - RATE_WINDOW_S)
+    return max(now - first, 1.0) if first else RATE_WINDOW_S
 
 
 def artist_stage(now: float) -> Stage:
@@ -63,6 +75,7 @@ def artist_stage(now: float) -> Stage:
     s.recent = _q(
         con, "SELECT COUNT(*) FROM spotify_artists WHERE fetched_at > ?", now - RATE_WINDOW_S
     )
+    s.span = _span(con, "spotify_artists", now)
     con.close()
     return s
 
@@ -80,6 +93,7 @@ def oembed_stage(now: float) -> Stage:
     s.done = _q(con, "SELECT COUNT(*) FROM titles")
     s.hits = _q(con, "SELECT COUNT(*) FROM titles WHERE title IS NOT NULL")
     s.recent = _q(con, "SELECT COUNT(*) FROM titles WHERE fetched_at > ?", now - RATE_WINDOW_S)
+    s.span = _span(con, "titles", now)
     con.close()
     return s
 
@@ -100,6 +114,7 @@ def mb_dates_stage(now: float) -> Stage:
         else 0
     )
     if con:
+        s.span = _span(con, "responses", now)
         con.close()
     return s
 
@@ -123,7 +138,7 @@ def render(stages: list[Stage], width: int) -> str:
         fill = int(frac * bar_w)
         bar = "█" * fill + ("▌" if frac * bar_w - fill >= 0.5 else "")
         bar = bar.ljust(bar_w, "░")
-        rate = s.recent / RATE_WINDOW_S
+        rate = s.recent / s.span
         eta = (
             _fmt_eta((s.total - s.done) / rate)
             if rate > 0
