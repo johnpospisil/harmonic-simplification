@@ -12,8 +12,10 @@ data:            ## P02–P04, P09: download raw sources
 	$(PY) -m hs.ingest.mcgill
 	$(PY) -m hs.ingest.hot100
 
-build:           ## P05–P11: parse, key, roman, measures, joins
+build:           ## P05–P11: parse, key, roman, measures, metadata, filters, joins
 	$(PY) -m hs.build.measures
+	$(PY) -m hs.build.metadata build   # uses cached API responses (P09)
+	$(PY) -m hs.build.dedup
 	$(PY) -m hs.build.joins
 
 models:          ## P13–P18

@@ -94,3 +94,15 @@ Output: `data/interim/songs_filtered.parquet` (all 679,807 rows with `drop_reaso
 - Covers are flagged (`is_cover`, 25,107 of the 108,133 titled songs), not dropped.
 - `genre_group`: 19 groups from Spotify artist sub-genres via `config/genre_map.csv` (a derived
   mapping of genre names, committed). 37% of kept songs have no sub-genres (`unknown`).
+
+## Joins and final table (P11)
+
+`data/processed/songs.parquet`: one row per kept song (658,242), 64 columns: measures, key,
+metadata, corrected year, genre, flags, Hot 100 and McGill matches. Details and the hand-check
+in [docs/validation/joins.md](docs/validation/joins.md).
+
+- Hot 100: 9,343 songs matched (9,294 distinct chart songs), ~99.8% estimated precision.
+- McGill: 322 of 740 songs matched; every candidate reviewed by hand.
+- 119 Hot 100 songs whose Chordonomicon date was too early now use the MusicBrainz/debut year.
+- Not committed (contains titles/artists alongside derived measures); the public release (P22)
+  will be derived measures only.
