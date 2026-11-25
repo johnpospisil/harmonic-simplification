@@ -8,8 +8,10 @@ Pipeline (each step's API job is resumable and cached):
    songs by other named artists. Titles come from Spotify oEmbed.
 4. ``Hot 100 song match``: normalised title + any artist candidate.
 5. ``MusicBrainz date queries``: every Hot 100-matched song plus a decade-balanced sample.
-6. ``corrected date``: earliest of (MusicBrainz first release, Hot 100 first chart date,
+6. ``corrected date``: earliest of (MusicBrainz release date, Hot 100 first chart date,
    Chordonomicon date). An original release can't be later than any of them.
+7. ``date_uncertain``: unchecked songs dated long after the rest of their artist's catalogue
+   (likely reissue dates). See docs/validation/release_dates.md.
 
 Usage:
   uv run python -m hs.build.metadata targets   # write title targets (after artist lookup)
@@ -149,9 +151,36 @@ def corrected_dates(df: pd.DataFrame) -> pd.DataFrame:
         index=df.index,
     )
     df["year_corrected"] = yrs.min(axis=1, skipna=True).astype("Int64")
-    df["year_source"] = yrs.idxmin(axis=1, skipna=True).where(yrs.notna().any(axis=1))
+    has = yrs.notna().any(axis=1)
+    df["year_source"] = pd.Series(pd.NA, index=df.index, dtype="string")
+    # ties go to the first column (Chordonomicon), i.e. "no correction needed"
+    df.loc[has, "year_source"] = yrs[has].astype("float64").idxmin(axis=1, skipna=True)
     df["year_shift"] = (df["release_year"] - df["year_corrected"]).astype("Int64")
-    df["date_checked"] = df["mb_looked_up"].fillna(False) | df["hot100_key"].notna()
+    df["date_checked"] = (
+        df["mb_looked_up"].astype("boolean").fillna(False).astype(bool) | df["hot100_key"].notna()
+    )
+    return df
+
+
+REISSUE_GAP_MEDIAN = 10  # song year more than 10 y after the artist's median year, or
+REISSUE_GAP_Q10 = 20  # more than 20 y after the artist's 10th-percentile year
+
+
+def flag_uncertain(df: pd.DataFrame) -> pd.DataFrame:
+    """Flag unchecked songs whose date looks like a reissue/compilation date.
+
+    Rule from the P09 check sample (songs with a MusicBrainz date, not on the Hot 100): a song
+    dated long after most of its artist's catalogue is often a reissue. The rule flags ~13% of
+    sampled songs, ~34% of which are really >1 y older, and catches ~66% of >5 y errors.
+    Checked songs (MusicBrainz or Hot 100 date available) are never flagged.
+    """
+    art = df.groupby("spotify_artist_id")["release_year"].agg(
+        a_med="median", a_q10=lambda x: x.quantile(0.1)
+    )
+    a = df[["spotify_artist_id"]].join(art, on="spotify_artist_id")
+    y = df["release_year"].astype("float64")
+    rule = (y - a["a_med"] > REISSUE_GAP_MEDIAN) | (y - a["a_q10"] > REISSUE_GAP_Q10)
+    df["date_uncertain"] = rule.fillna(False).astype(bool) & ~df["date_checked"]
     return df
 
 
@@ -170,9 +199,11 @@ def main(step: str) -> None:
         q = pd.read_parquet(DATA / "mb_queries.parquet")
         res = mb.results(q).rename(columns={"key": "id"})
         df = df.merge(res, on="id", how="left")
-        df = corrected_dates(df)
+        df = flag_uncertain(corrected_dates(df))
         df.drop(columns=["artist_norm"]).to_parquet(DATA / "song_meta.parquet", index=False)
         print(df[["artist_name", "track_title", "hot100_key", "mb_date"]].notna().mean().round(3))
+        print("date_checked", round(df["date_checked"].mean(), 3),
+              "date_uncertain", round(df["date_uncertain"].mean(), 3))  # fmt: skip
     else:
         raise SystemExit(f"unknown step {step}")
 

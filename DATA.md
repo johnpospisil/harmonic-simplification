@@ -8,7 +8,9 @@ per-song measures may be published, and only where the source terms allow it.
 | Chordonomicon (`ailsntua/Chordonomicon`, Hugging Face) | **CC BY-NC 4.0** (dataset card); attribution + non-commercial only | `chordonomicon_v2.csv`, HF revision `f3a8b678`, retrieved 2026-11-20 | `hs.ingest.chordonomicon` | Chords scraped from user-submitted tabs (Ultimate Guitar), so the underlying tab text may carry its own site terms. We publish derived measures only. |
 | McGill Billboard (Burgoyne, Wild & Fujinaga) | **CC0**; project asks that public work cite Burgoyne et al. (2011) | billboard-2.0 SALAMI chords + index (Dropbox links on ddmal.ca), retrieved 2026-11-21 | `hs.ingest.mcgill` | Expert annotations, 890 files / 740 unique songs, 1958–1991 |
 | Billboard Hot 100 history (`mhollingshead/billboard-hot-100`, GitHub) | **No license file.** Chart positions are Billboard's; used for matching/analysis only, raw rows never redistributed | `all.json`, retrieved 2026-11-21 (repo updated daily) | `hs.ingest.hot100` | 3,564 weekly charts, 1958-08-04 → 2026-11-21 |
-| MusicBrainz | CC0 (core data) | TBD (P09) | TBD | API subset, 1 req/s |
+| MusicBrainz | **CC0** (core data) | `/ws/2/url` (Spotify artist → MB artist) and `/ws/2/recording` search, retrieved 2026-11-22 → 11-25 | `hs.ingest.musicbrainz` | API subset at ≤1 req/s; 40,000 artist lookups, 27,980 date searches; responses cached (not committed) |
+| Spotify oEmbed (`open.spotify.com/oembed`) | Spotify Developer Terms; meant for embedding players. Grey area for bulk use (user decision 2026-11-22) | retrieved 2026-11-23 → 11-24 | `hs.ingest.oembed` | Track titles only, 111,415 songs at ≤1 req/s. Titles used for matching; never redistributed as a dataset |
+| Spotify Web API | Spotify Developer Terms | ~620 artist names before the quota block, 2026-11-22 | `hs.ingest.spotify` | Not used further (dev-mode quota) |
 
 ## Citation
 
@@ -59,3 +61,23 @@ Parser: `hs.build.parse_chords` (both grammars → one interval-set representati
 - **Cross-check:** pitch-class sets match music21 for the 21 most common suffixes in all 12 roots, plus slash-bass cases.
 - **Triad mix:** Chordonomicon maj 71.2%, min 25.7%, power 1.4%, sus4 0.9%. McGill maj 69.7%, min 22.1%, power 4.3%, sus4 3.0%. Tabs show fewer power and sus chords; to be tested in P16 (different eras).
 - **Label granularity:** 3,126 distinct full labels (with extensions and bass) → 211 distinct root + simple labels. 9.4% of Chordonomicon chords are extended (have a 7th or colour tone).
+
+## Titles and release dates (P09)
+
+Output: `data/interim/song_meta.parquet` (679,807 rows, one per Chordonomicon song). Details in
+[docs/validation/release_dates.md](docs/validation/release_dates.md).
+
+- **Artist names** for 54.5% of songs (MusicBrainz: 369,011; Spotify API: 1,623). Only the
+  40,000 most prolific artists were looked up; 64% of them are linked in MusicBrainz.
+- **Titles** for 16.8% (111,415): every song by an artist whose name matches a Hot 100 artist,
+  plus a decade-balanced sample of 20,093.
+- **Hot 100 match** (exact normalised title + artist): 10,263 songs = 9,361 of 32,772 Hot 100
+  songs (29%).
+- **Corrected year** `year_corrected` = earliest of the MusicBrainz release date (second-earliest
+  distinct release, to ignore one misdated release), the Hot 100 debut and the Chordonomicon date.
+  `year_source` says which; `year_shift` = Chordonomicon year − corrected year.
+- **`date_checked`** (4.2%): a MusicBrainz or Hot 100 date exists. **`date_uncertain`** (5.2%):
+  unchecked and dated >10 y after the artist's median year or >20 y after their 10th-percentile
+  year (likely a reissue date).
+- Among checked songs, 11.3% of Chordonomicon years were more than a year late, and 10% move to an
+  earlier decade. Late decades are hit hardest (see the doc).

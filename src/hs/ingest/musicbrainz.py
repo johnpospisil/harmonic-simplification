@@ -6,8 +6,8 @@ keyed by the query, so jobs resume.
 
 A recording counts as the same song when its normalised title (version suffixes like
 '- Remastered' or '(Live)' dropped) equals ours and one of its credited artists matches one of
-ours. Among matches we keep the earliest ``first-release-date``, so a 2011 remaster traces back
-to its 1971 original.
+ours. Among matches we keep the second-earliest distinct release date (see ``earliest_match``),
+so a 2011 remaster traces back to its 1971 original but one misdated release can't.
 
 Usage: ``uv run python -m hs.ingest.musicbrainz --queries QUERIES.parquet``
 (parquet with columns key, title, artist)
@@ -82,14 +82,20 @@ def open_cache(path: Path | None = None) -> sqlite3.Connection:
 
 
 def earliest_match(body: dict | None, title: str, artist: str) -> dict:
-    """Pick the earliest first-release-date among matching recordings in a search response."""
-    out = {"mb_date": None, "mb_n_matches": 0, "mb_recording_id": None}
+    """Earliest credible release date among matching recordings in a search response.
+
+    Dates are collected once per distinct release (a recording with no releases listed counts
+    by its own first-release-date). With two or more, we take the **second-earliest**, so one
+    misdated release can't set the date on its own (P09 check: e.g. Hinder's 2005 single had a
+    stray 1995 release). With one, we take it.
+    """
+    out = {"mb_date": None, "mb_n_matches": 0, "mb_n_releases": 0, "mb_recording_id": None}
     if not body:
         return out
     want_t = norm_title(title)
     want_a = set(artist_candidates(artist))
-    best = None
-    for rec in body.get("recordings", []):
+    entries: dict[str, tuple[str, str]] = {}  # release id -> (date, recording id)
+    for i, rec in enumerate(body.get("recordings", [])):
         if norm_title(rec.get("title", "")) != want_t:
             continue
         credits = {
@@ -100,12 +106,19 @@ def earliest_match(body: dict | None, title: str, artist: str) -> dict:
         if not credits & want_a:
             continue
         out["mb_n_matches"] += 1
-        dates = [rec.get("first-release-date")] + [r.get("date") for r in rec.get("releases", [])]
-        for d in dates:
-            if d and (best is None or d < best[0]):
-                best = (d, rec.get("id"))
-    if best:
-        out["mb_date"], out["mb_recording_id"] = best
+        rid = rec.get("id") or f"#{i}"
+        rels = rec.get("releases") or []
+        if rels:
+            for n, r in enumerate(rels):
+                d, key = r.get("date"), r.get("id") or f"{rid}/{n}"
+                if d and (key not in entries or d < entries[key][0]):
+                    entries[key] = (d, rec.get("id"))
+        elif rec.get("first-release-date"):
+            entries[f"rec:{rid}"] = (rec["first-release-date"], rec.get("id"))
+    ranked = sorted(entries.values())
+    out["mb_n_releases"] = len(ranked)
+    if ranked:
+        out["mb_date"], out["mb_recording_id"] = ranked[1] if len(ranked) > 1 else ranked[0]
     return out
 
 
