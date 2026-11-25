@@ -81,3 +81,16 @@ Output: `data/interim/song_meta.parquet` (679,807 rows, one per Chordonomicon so
   year (likely a reissue date).
 - Among checked songs, 11.3% of Chordonomicon years were more than a year late, and 10% move to an
   earlier decade. Late decades are hit hardest (see the doc).
+
+## Filters and genre groups (P10)
+
+Output: `data/interim/songs_filtered.parquet` (all 679,807 rows with `drop_reason`). Details in
+[docs/validation/filters.md](docs/validation/filters.md).
+
+- Kept: **658,242** (96.8%); 419,455 of them fall in the 1955–2023 window.
+- Dropped: 18,005 tabs that share a Spotify track ID with other tabs (mostly different songs on
+  a wrong link; Chordonomicon gives them no date), 3,359 with fewer than 8 chord changes, 201
+  same-artist duplicates.
+- Covers are flagged (`is_cover`, 25,107 of the 108,133 titled songs), not dropped.
+- `genre_group`: 19 groups from Spotify artist sub-genres via `config/genre_map.csv` (a derived
+  mapping of genre names, committed). 37% of kept songs have no sub-genres (`unknown`).
