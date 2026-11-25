@@ -105,7 +105,11 @@ def mb_dates_stage(now: float) -> Stage:
         return s
     import pandas as pd
 
-    s.total = int(pd.read_parquet(MB_QUERIES, columns=["key"]).shape[0])
+    from hs.ingest.musicbrainz import build_query
+
+    q = pd.read_parquet(MB_QUERIES, columns=["title", "artist"])
+    # duplicate tabs share a query, and the job fetches each distinct query once
+    s.total = len({build_query(t, a) for t, a in zip(q["title"], q["artist"], strict=True)})
     con = _ro(MB_CACHE)
     s.done = _q(con, "SELECT COUNT(*) FROM responses") if con else 0
     s.recent = (
