@@ -33,6 +33,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 - **P10 filters (2026-11-25):** year = `year_corrected`; drop <8 chord changes; tabs sharing a Spotify ID are **bad links** (no date in Chordonomicon; ~21% same song), all dropped; same-artist duplicates keep the tab with most changes; covers flagged (title-based, broad; `title_n_artists`, `cover_sim` for stricter cuts), never dropped. Progression similarity can't confirm covers: two tabs of one song overlap barely more than random songs.
 - **Genre groups (2026-11-25):** `config/genre_map.csv` (rules + overrides, `group_override` column for edits); song group = majority of artist sub-genres, ties to the more specific group.
 - **P11 matching (2026-11-25):** exact → fuzzy title (≥90, numbers must agree, titles ≥8 chars, Spotify suffixes stripped) → fuzzy artist (≥85; word-subset = 100 if shorter name ≥4 chars). Chordonomicon dates more than a year earlier than *both* MB and the Hot 100 debut are replaced (`mb+hot100`). `adult standards` stays mapped to jazz.
+- **P12 EDA (2026-11-25):** markdown + PNGs in `docs/eda/` (committed, derived data only); every trend shown per song and artist-balanced (each artist once per year); unknown genre kept as its own line.
 - **Analysis window:** trend analysis covers **1955–2023**. Earlier songs stay in the data but are excluded from trends.
 
 ## Data size estimates
@@ -65,7 +66,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 - [x] ✅ DONE! **P11: Joins.** _Done 2026-11-25: songs.parquet (658k rows, 419k in window); 9,343 Hot 100 matches (~99.8% precision, hand-checked), 322 of 740 McGill songs (all reviewed); 119 too-early Chordonomicon dates fixed._ `src/hs/build/joins.py`: fuzzy title/artist matching to Hot 100 and to McGill, with a hand-checked sample to estimate precision. Output `data/processed/songs.parquet` (one row per song, all measures + metadata).
 
 ### Phase 3: Analysis
-- [ ] **P12: EDA.** Distributions of each measure by decade and genre, coverage over time, correlations between measures. Short notebook or markdown summary with charts.
+- [x] ✅ DONE! **P12: EDA.** _Done 2026-11-25: docs/eda (7 figures, 7 tables); complexity rises to a ~1968–75 peak then falls (stm_w 2.77→2.23), within most genres; 2023 is a partial-year artefact._ Distributions of each measure by decade and genre, coverage over time, correlations between measures. Short notebook or markdown summary with charts.
 - [ ] **P13: Trend models.** `src/hs/models/trends.py`: mixed-effects regression of each measure on release year (splines), genre and artist random effects. Hero chart v1 (conditional entropy by year, overall + within-genre).
 - [ ] **P14: Genre-mix decomposition.** `src/hs/models/decomposition.py`: shift-share split of the overall trend into within-genre change vs genre-mix change, by decade.
 - [ ] **P15: Loops and minor key.** Share of songs built mainly on one repeated 4-chord loop (incl. I–V–vi–IV and rotations) by decade; minor-key share over time vs Schellenberg & von Scheve (2012).
