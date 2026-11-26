@@ -34,6 +34,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 - **Genre groups (2026-11-25):** `config/genre_map.csv` (rules + overrides, `group_override` column for edits); song group = majority of artist sub-genres, ties to the more specific group.
 - **P11 matching (2026-11-25):** exact → fuzzy title (≥90, numbers must agree, titles ≥8 chars, Spotify suffixes stripped) → fuzzy artist (≥85; word-subset = 100 if shorter name ≥4 chars). Chordonomicon dates more than a year earlier than *both* MB and the Hot 100 debut are replaced (`mb+hot100`). `adult standards` stays mapped to jazz.
 - **P12 EDA (2026-11-25):** markdown + PNGs in `docs/eda/` (committed, derived data only); every trend shown per song and artist-balanced (each artist once per year); unknown genre kept as its own line.
+- **P13 trend models (2026-11-25):** window 1955–2022 (2023 excluded as a partial year). Own exact REML random-intercept fit (`ri_fit`, matches statsmodels to 1e-6) because MixedLM didn't converge with genre. **Headline = population-average trend (OLS + artist-clustered SEs)**, because the random-intercept estimate shifts with artist cluster sizes (full −0.25 vs subsample −0.43); RE and within-artist (FE) reported as a decomposition. Change reported 1975→2022; genre curves only where ≥50 songs per 5-year window. Pending user confirmation.
 - **Analysis window:** trend analysis covers **1955–2023**. Earlier songs stay in the data but are excluded from trends.
 
 ## Data size estimates
@@ -67,7 +68,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 
 ### Phase 3: Analysis
 - [x] ✅ DONE! **P12: EDA.** _Done 2026-11-25: docs/eda (7 figures, 7 tables); complexity rises to a ~1968–75 peak then falls (stm_w 2.77→2.23), within most genres; 2023 is a partial-year artefact._ Distributions of each measure by decade and genre, coverage over time, correlations between measures. Short notebook or markdown summary with charts.
-- [ ] **P13: Trend models.** `src/hs/models/trends.py`: mixed-effects regression of each measure on release year (splines), genre and artist random effects. Hero chart v1 (conditional entropy by year, overall + within-genre).
+- [x] ✅ DONE! **P13: Trend models.** _Done 2026-11-25: stm_w −0.52 ± 0.04 bits 1975→2022 (−0.57 SD); 86% survives genre-mix control; mostly between artists (within-career −0.09); hero chart v1._ `src/hs/models/trends.py`: mixed-effects regression of each measure on release year (splines), genre and artist random effects. Hero chart v1 (conditional entropy by year, overall + within-genre).
 - [ ] **P14: Genre-mix decomposition.** `src/hs/models/decomposition.py`: shift-share split of the overall trend into within-genre change vs genre-mix change, by decade.
 - [ ] **P15: Loops and minor key.** Share of songs built mainly on one repeated 4-chord loop (incl. I–V–vi–IV and rotations) by decade; minor-key share over time vs Schellenberg & von Scheve (2012).
 - [ ] **P16: McGill validation.** Same measures on McGill; compare trends over the overlapping years and per-song agreement on matched songs (transcription-bias check).
