@@ -26,6 +26,16 @@ LABELS = {
 }
 
 
+def _sel(pred: pd.DataFrame, measure: str, model: str, genre: str | None = None) -> pd.DataFrame:
+    """Rows for one curve; fails loudly so a renamed model can't produce a blank chart."""
+    s = pred[(pred["measure"] == measure) & (pred["model"] == model)]
+    if genre is not None:
+        s = s[s["genre"] == genre]
+    if s.empty or s["est"].isna().all():
+        raise ValueError(f"no predictions for measure={measure} model={model} genre={genre}")
+    return s
+
+
 def _spread(ys: list[float], gap: float) -> list[float]:
     """Nudge label positions apart so they don't overlap (keeps order)."""
     order = np.argsort(ys)
@@ -39,7 +49,7 @@ def _spread(ys: list[float], gap: float) -> list[float]:
 
 def hero(pred: pd.DataFrame, genres: list[str], measure: str = "stm_w", est: str = "ols") -> None:
     p = pred[pred["measure"] == measure]
-    allp = p[(p["model"] == f"raw_{est}")]
+    allp = _sel(pred, measure, f"raw_{est}")
     fig, ax = plt.subplots(figsize=(10, 5.6))
     ends = []
     for g, col in zip(genres, SLOTS, strict=True):
@@ -74,10 +84,10 @@ def raw_vs_adjusted(pred: pd.DataFrame, measures: list[str]) -> None:
     fig, axes = plt.subplots(int(np.ceil(n / ncol)), ncol, figsize=(14, 6.6), sharex=True)
     for ax, m in zip(axes.flat, measures, strict=False):
         for kind, col, lab in [
-            ("raw", S1, "as observed"),
-            ("adjusted", S2, "genre mix held fixed"),
+            ("raw_ols", S1, "as observed"),
+            ("adjusted_ols", S2, "genre mix held fixed"),
         ]:
-            s = pred[(pred["measure"] == m) & (pred["model"] == kind)]
+            s = _sel(pred, m, kind)
             ax.fill_between(s["year"], s["lo"], s["hi"], color=col, alpha=0.18, linewidth=0)
             ax.plot(s["year"], s["est"], color=col, label=lab)
         ax.set_title(LABELS[m], fontsize=9)
@@ -94,14 +104,12 @@ def raw_vs_adjusted(pred: pd.DataFrame, measures: list[str]) -> None:
 def by_genre_panels(pred: pd.DataFrame, summ: pd.DataFrame, measure: str = "stm_w") -> None:
     s = summ[(summ["measure"] == measure) & (summ["model"] == "by_genre_ols")]
     genres = s.sort_values("n_genre", ascending=False)["genre"].tolist()
-    allp = pred[(pred["measure"] == measure) & (pred["model"] == "raw_ols")]
+    allp = _sel(pred, measure, "raw_ols")
     ncol = 5
     nrow = int(np.ceil(len(genres) / ncol))
     fig, axes = plt.subplots(nrow, ncol, figsize=(13, 2.3 * nrow), sharex=True, sharey=True)
     for ax, g in zip(axes.flat, genres, strict=False):
-        p = pred[
-            (pred["measure"] == measure) & (pred["model"] == "by_genre") & (pred["genre"] == g)
-        ]
+        p = _sel(pred, measure, "by_genre_ols", g)
         ax.plot(allp["year"], allp["est"], color=AXIS, linewidth=1.5)
         ax.fill_between(p["year"], p["lo"], p["hi"], color=S1, alpha=0.2, linewidth=0)
         ax.plot(p["year"], p["est"], color=S1)
@@ -125,7 +133,7 @@ def estimators(pred: pd.DataFrame, measures: list[str]) -> None:
             ("raw_fe", SLOTS[2], "within artist (anchored at 1975)")]  # fmt: skip
     for ax, m in zip(axes.flat, measures, strict=False):
         for model, col, lab in spec:
-            s = pred[(pred["measure"] == m) & (pred["model"] == model)]
+            s = _sel(pred, m, model)
             ax.fill_between(s["year"], s["lo"], s["hi"], color=col, alpha=0.15, linewidth=0)
             ax.plot(s["year"], s["est"], color=col, label=lab)
         ax.set_title(LABELS[m], fontsize=9)
