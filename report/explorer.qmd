@@ -48,9 +48,12 @@ viewof query = Inputs.text({placeholder: mode === "Song" ? "Song title or artist
 //| echo: false
 norm = s => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "")
 q = norm(query.trim())
+// title without version suffixes ("- Remastered 2009", "(Live)") so "Wonderwall - Remastered"
+// counts as an exact match for "wonderwall"
+base = s => norm(s).replace(/\s+-\s+.*$/, "").replace(/\s*[([].*?[)\]]\s*/g, " ").trim()
 rank = (text, extra) => {
-  const t = norm(text);
-  return t === q ? 0 : t.startsWith(q) ? 1 : t.includes(q) ? 2 : extra;
+  const t = base(text);
+  return t === q ? 0 : t.startsWith(q) ? 1 : t.includes(q) || norm(text).includes(q) ? 2 : extra;
 }
 // best matches first: exact title, title starts with, title contains, then artist matches;
 // ties: Hot 100 songs first, then most songs / earliest year
