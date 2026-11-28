@@ -12,6 +12,21 @@ per-song measures may be published, and only where the source terms allow it.
 | Spotify oEmbed (`open.spotify.com/oembed`) | Spotify Developer Terms; meant for embedding players. Grey area for bulk use (user decision 2026-11-22) | retrieved 2026-11-23 → 11-24 | `hs.ingest.oembed` | Track titles only, 111,415 songs at ≤1 req/s. Titles used for matching; never redistributed as a dataset |
 | Spotify Web API | Spotify Developer Terms | ~620 artist names before the quota block, 2026-11-22 | `hs.ingest.spotify` | Not used further (dev-mode quota) |
 
+## What is published (P22)
+
+| Published | Where | Contents | Licence |
+|---|---|---|---|
+| Derived per-song measures | GitHub Releases: `harmonic_measures_v1.csv.gz` ([data card](release/DATA_CARD.md)) | Chordonomicon row id, corrected year and flags, genre group, estimated key, main loop, 15 measures, Hot 100 yes/no | CC BY-NC 4.0 |
+| Figure data | `report/data/*.csv` | Yearly and decade aggregates behind the article's charts | CC BY-NC 4.0 |
+| Explorer data | the site's `explorer-data/` (built by `make explorer`, not committed) | For 106k songs with names: title, artist name, year, genre, key, main loop, top-5 chord shares, 6 measures and era percentiles, Hot 100 yes/no | CC BY-NC 4.0 |
+
+Never published: Chordonomicon chord strings or full numeral sequences, McGill annotations,
+Hot 100 weekly rows, peak positions or weeks, and raw Spotify or MusicBrainz responses.
+
+**API request lists and caches** live in `data/raw/spotify/` and `data/raw/musicbrainz/`
+(`oembed_targets.txt`, `mb_queries.parquet`, `*.sqlite`). They are not committed. `make fetch`
+regenerates them, and `make all` only reads them.
+
 ## Citation
 
 Burgoyne, J. A., Wild, J., & Fujinaga, I. (2011). An Expert Ground Truth Set for Audio Chord Recognition and Music Analysis. *ISMIR 2011*.

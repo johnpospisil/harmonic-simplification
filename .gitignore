@@ -28,3 +28,9 @@ report/.quarto/
 
 # Song explorer data (built by make explorer; derived, regenerated, not committed)
 report/explorer-data/
+
+# Release assets (uploaded to GitHub Releases, not committed)
+release/*.csv.gz
+
+# Theorist review packet (contains chord material; share privately)
+review/

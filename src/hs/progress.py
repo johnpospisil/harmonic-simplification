@@ -20,8 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MB_CACHE = ROOT / "data/raw/musicbrainz/cache.sqlite"
 OEMBED_CACHE = ROOT / "data/raw/spotify/oembed.sqlite"
-OEMBED_TARGETS = ROOT / "data/interim/oembed_targets.txt"
-MB_QUERIES = ROOT / "data/interim/mb_queries.parquet"
+OEMBED_TARGETS = ROOT / "data/raw/spotify/oembed_targets.txt"
+MB_QUERIES = ROOT / "data/raw/musicbrainz/mb_queries.parquet"
 ARTIST_CAP = 40_000  # decision 2026-11-22: top 40k most prolific artists
 RATE_WINDOW_S = 600  # recent rate over the last 10 minutes
 

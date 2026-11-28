@@ -35,6 +35,10 @@ from hs.ingest.spotify import CACHE as SPOTIFY_CACHE
 from hs.textnorm import artist_candidates, norm, norm_title
 
 DATA = Path("data/interim")
+# request lists for the cached API jobs (P09): kept with the caches so a clean rebuild
+# (`make all`) never needs to re-query
+OEMBED_TARGETS = Path("data/raw/spotify/oembed_targets.txt")
+MB_QUERIES = Path("data/raw/musicbrainz/mb_queries.parquet")
 SAMPLE_PER_DECADE_TITLES = 3000
 SAMPLE_PER_DECADE_MB = 2500
 DECADES = range(1950, 2030, 10)
@@ -187,16 +191,16 @@ def flag_uncertain(df: pd.DataFrame) -> pd.DataFrame:
 def main(step: str) -> None:
     if step == "targets":
         t = title_targets()
-        (DATA / "oembed_targets.txt").write_text("\n".join(t["spotify_song_id"]))
+        OEMBED_TARGETS.write_text("\n".join(t["spotify_song_id"]))
         print(t["target"].value_counts().to_string(), "\ntotal", len(t))
     elif step == "queries":
         df = match_hot100(with_titles(songs_with_artists()))
         q = mb_queries(df)
-        q.to_parquet(DATA / "mb_queries.parquet", index=False)
+        q.to_parquet(MB_QUERIES, index=False)
         print(q["mb_target"].value_counts().to_string())
     elif step == "build":
         df = match_hot100(with_titles(songs_with_artists()))
-        q = pd.read_parquet(DATA / "mb_queries.parquet")
+        q = pd.read_parquet(MB_QUERIES)
         res = mb.results(q).rename(columns={"key": "id"})
         df = df.merge(res, on="id", how="left")
         df = flag_uncertain(corrected_dates(df))
