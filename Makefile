@@ -1,8 +1,8 @@
-.PHONY: all setup data build models figures report test lint clean progress
+.PHONY: all setup data build models figures app report test lint clean progress
 
 PY := uv run python
 
-all: data build models figures report
+all: data build models figures app report
 
 setup:
 	uv sync
@@ -28,6 +28,10 @@ models:          ## P13–P18
 
 figures:         ## P19
 	$(PY) -m hs.viz.figures
+
+app:             ## P20 song explorer (static Quarto + Observable JS)
+	$(PY) -m hs.build.app_data
+	quarto render app/
 
 report:          ## P21
 	quarto render report/

@@ -1,0 +1,17 @@
+:root { --s1: #2a78d6; --s2: #eb6834; --ink: #0b0b0b; --ink2: #52514e; --muted: #898781; }
+body { color: var(--ink); }
+.song-card { border: 1px solid #e9e8e2; border-radius: 8px; padding: 1rem 1.25rem; margin: 1rem 0; }
+.song-card h2 { margin: 0 0 .25rem 0; font-size: 1.5rem; }
+.meta { color: var(--ink2); font-size: .95rem; }
+.badge-hs { display: inline-block; font-size: .75rem; padding: .1rem .45rem; border-radius: 4px;
+  border: 1px solid #c3c2b7; color: var(--ink2); margin-left: .4rem; }
+.chips { display: flex; gap: .4rem; flex-wrap: wrap; margin: .3rem 0 .8rem 0; }
+.chip { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem;
+  padding: .25rem .6rem; border-radius: 6px; background: #eef4fc; border: 1px solid #cce3fd; }
+.measure-row { display: grid; grid-template-columns: 17rem 1fr; gap: .75rem; align-items: center;
+  border-top: 1px solid #f0efec; padding: .35rem 0; }
+.measure-name { font-size: .9rem; }
+.measure-name small { display: block; color: var(--muted); }
+.note { color: var(--muted); font-size: .8rem; }
+.pick-table tbody tr { cursor: pointer; }
+.pick-table tbody tr:hover { background: #f4f8fd; }
