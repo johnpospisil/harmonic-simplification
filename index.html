@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-11-27">
+
+<title>Four Chords and the Truth</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-445b8638c3d06994fee0907d791121c4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
+<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Four Chords and the Truth</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Article</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./explorer.html"> 
+<span class="menu-text">Find your song</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#how-surprising-is-the-next-chord" id="toc-how-surprising-is-the-next-chord" class="nav-link active" data-scroll-target="#how-surprising-is-the-next-chord">How surprising is the next chord?</a></li>
+  <li><a href="#it-happened-inside-genres" id="toc-it-happened-inside-genres" class="nav-link" data-scroll-target="#it-happened-inside-genres">It happened inside genres</a></li>
+  <li><a href="#new-artists-and-one-big-decade" id="toc-new-artists-and-one-big-decade" class="nav-link" data-scroll-target="#new-artists-and-one-big-decade">New artists, and one big decade</a></li>
+  <li><a href="#what-it-sounds-like-one-loop-and-sections-that-sound-alike" id="toc-what-it-sounds-like-one-loop-and-sections-that-sound-alike" class="nav-link" data-scroll-target="#what-it-sounds-like-one-loop-and-sections-that-sound-alike">What it sounds like: one loop, and sections that sound alike</a></li>
+  <li><a href="#the-minor-turn" id="toc-the-minor-turn" class="nav-link" data-scroll-target="#the-minor-turn">The minor turn</a></li>
+  <li><a href="#can-user-written-chord-charts-be-trusted" id="toc-can-user-written-chord-charts-be-trusted" class="nav-link" data-scroll-target="#can-user-written-chord-charts-be-trusted">Can user-written chord charts be trusted?</a></li>
+  <li><a href="#do-predictable-songs-do-better" id="toc-do-predictable-songs-do-better" class="nav-link" data-scroll-target="#do-predictable-songs-do-better">Do predictable songs do better?</a></li>
+  <li><a href="#what-we-wont-claim" id="toc-what-we-wont-claim" class="nav-link" data-scroll-target="#what-we-wont-claim">What we won’t claim</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Four Chords and the Truth</h1>
+<p class="subtitle lead">Seventy years of harmony in popular music, from 400,000 chord charts</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 27, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="10" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 9;"><span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>C <span class="op">=</span> ({<span class="dt">ink</span><span class="op">:</span> <span class="st">"#0b0b0b"</span><span class="op">,</span> <span class="dt">ink2</span><span class="op">:</span> <span class="st">"#52514e"</span><span class="op">,</span> <span class="dt">s1</span><span class="op">:</span> <span class="st">"#2a78d6"</span><span class="op">,</span> <span class="dt">s2</span><span class="op">:</span> <span class="st">"#eb6834"</span><span class="op">,</span> <span class="dt">s3</span><span class="op">:</span> <span class="st">"#1baf7a"</span><span class="op">,</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">s4</span><span class="op">:</span> <span class="st">"#eda100"</span><span class="op">,</span> <span class="dt">s5</span><span class="op">:</span> <span class="st">"#e87ba4"</span><span class="op">,</span> <span class="dt">band</span><span class="op">:</span> <span class="st">"#cce3fd"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<p>Every few years someone mashes together a dozen hit songs over the same four chords, and the internet agrees: pop music has got simpler. Musicians push back. A simple progression can carry a great song, and the “four chords” songs were never the whole of pop.</p>
+<p>We wanted to know what the chords themselves say. So we analysed <strong>410,908 songs released between 1955 and 2022</strong>, using chord charts that guitarists post online, collected in the Chordonomicon dataset. We turned every chart into Roman numerals (I, IV, V, vi…), so that songs in different keys can be compared. Then we asked how predictable each song’s harmony is, how many different chords it uses, and how much of it is one repeating loop.</p>
+<p>The short answer: <strong>yes, popular harmony has become more predictable, but only since the mid-1970s, and not for the reasons people usually give.</strong> The change happened inside genres rather than through a shift between them. It was driven mostly by new artists. It sped up sharply in the 2010s, as one loop spread and verses and choruses began to share the same chords.</p>
+<p><em>Simpler is not worse.</em> Everything here describes harmony, not quality. A three-chord song can be a masterpiece and a twelve-chord song can be dull. And harmony is only one part of a song: melody, rhythm, sound and words matter at least as much.</p>
+<section id="how-surprising-is-the-next-chord" class="level2">
+<h2 class="anchored" data-anchor-id="how-surprising-is-the-next-chord">How surprising is the next chord?</h2>
+<p>Our headline measure is <strong>chord surprise</strong>. Imagine listening to a song and guessing each next chord from what you’ve heard so far in that song. Chord surprise is how wrong you’d be on average, in <em>bits per chord</em>: low means the song keeps returning to patterns it has already used, high means it keeps going somewhere new. It is the same idea that music psychologists use to model listeners’ expectations. Unlike a simple chord count, it captures <em>order</em>: I–IV–V repeated eight times is very predictable, even though it uses three chords.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="46" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 45;"><span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>hero <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/hero.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a><span class="co">// end labels nudged apart so neighbouring lines' labels don't overlap</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>heroEnds <span class="op">=</span> {</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> last <span class="op">=</span> <span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>(d3<span class="op">.</span><span class="fu">group</span>(hero<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">series</span>)<span class="op">,</span> ([series<span class="op">,</span> v]) <span class="kw">=&gt;</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    ({series<span class="op">,</span> <span class="dt">year</span><span class="op">:</span> d3<span class="op">.</span><span class="fu">max</span>(v<span class="op">,</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year</span>)<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> v<span class="op">.</span><span class="fu">at</span>(<span class="op">-</span><span class="dv">1</span>)<span class="op">.</span><span class="at">est</span>}))<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> a<span class="op">.</span><span class="at">y</span> <span class="op">-</span> b<span class="op">.</span><span class="at">y</span>)<span class="op">;</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> last<span class="op">.</span><span class="at">length</span><span class="op">;</span> i<span class="op">++</span>) last[i]<span class="op">.</span><span class="at">y</span> <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(last[i]<span class="op">.</span><span class="at">y</span><span class="op">,</span> last[i <span class="op">-</span> <span class="dv">1</span>]<span class="op">.</span><span class="at">y</span> <span class="op">+</span> <span class="fl">0.045</span>)<span class="op">;</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> last<span class="op">;</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>heroColors <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>([[<span class="st">"all songs"</span><span class="op">,</span> C<span class="op">.</span><span class="at">ink</span>]<span class="op">,</span> [<span class="st">"pop"</span><span class="op">,</span> C<span class="op">.</span><span class="at">s1</span>]<span class="op">,</span> [<span class="st">"rock"</span><span class="op">,</span> C<span class="op">.</span><span class="at">s2</span>]<span class="op">,</span> [<span class="st">"country"</span><span class="op">,</span> C<span class="op">.</span><span class="at">s3</span>]<span class="op">,</span></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>  [<span class="st">"r&amp;b/soul"</span><span class="op">,</span> C<span class="op">.</span><span class="at">s4</span>]<span class="op">,</span> [<span class="st">"alternative"</span><span class="op">,</span> C<span class="op">.</span><span class="at">s5</span>]])</span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">860</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">440</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">90</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="bu">String</span>(d)<span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">1955</span><span class="op">,</span> <span class="dv">2022</span>]}<span class="op">,</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"Chord surprise (bits per chord): lower = more predictable"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="op">...</span>heroColors<span class="op">.</span><span class="fu">keys</span>()]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [<span class="op">...</span>heroColors<span class="op">.</span><span class="fu">values</span>()]}<span class="op">,</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">areaY</span>(hero<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">series</span> <span class="op">===</span> <span class="st">"all songs"</span>)<span class="op">,</span></span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> <span class="st">"lo"</span><span class="op">,</span> <span class="dt">y2</span><span class="op">:</span> <span class="st">"hi"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> C<span class="op">.</span><span class="at">ink</span><span class="op">,</span> <span class="dt">fillOpacity</span><span class="op">:</span> <span class="fl">0.12</span>})<span class="op">,</span></span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(hero<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">series</span> <span class="op">!==</span> <span class="st">"all songs"</span>)<span class="op">,</span></span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"est"</span><span class="op">,</span> <span class="dt">z</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">1.8</span>})<span class="op">,</span></span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(hero<span class="op">.</span><span class="fu">filter</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">series</span> <span class="op">===</span> <span class="st">"all songs"</span>)<span class="op">,</span></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"est"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> C<span class="op">.</span><span class="at">ink</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">3.5</span>})<span class="op">,</span></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(heroEnds<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"y"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span> <span class="dt">dx</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a>      <span class="dt">fill</span><span class="op">:</span> C<span class="op">.</span><span class="at">ink2</span>})<span class="op">,</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(hero<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"est"</span><span class="op">,</span> <span class="dt">z</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span></span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">series</span><span class="sc">}</span><span class="vs">, </span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">est</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">2</span>)<span class="sc">}</span><span class="vs"> bits`</span>}))</span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p class="figcap">
+Average chord surprise by release year: all songs (black, with 95% confidence band) and five genres. Lines are smoothed trends from a regression on release year. Genre lines start where the genre has enough songs. Hover for values.
+</p>
+<ul>
+<li><strong>Complexity rose into the early 1970s, then fell.</strong> Chord surprise peaks in <strong>1972 at 2.72 bits</strong>. By 2022 it is <strong>2.19</strong>. The drop from 1975 to 2022 is 0.52 bits (95% CI ±0.04), about <strong>half a standard deviation</strong> of the differences between songs.</li>
+<li><strong>Every other measure agrees.</strong> Songs use fewer distinct chords (−1.2 per 32-chord stretch), spend more of their length on one loop (+11 points), and use fewer chords from outside the key, fewer sevenths, and slightly more conventional moves.</li>
+<li><strong>This is a shift, not a collapse.</strong> Songs from any one era still differ enormously from each other: the middle half of 1960s songs spans about 1.9 to 3.4 bits. The average moved by about half a bit. Plenty of today’s songs are harmonically adventurous, and plenty of 1970s songs weren’t.</li>
+</ul>
+</section>
+<section id="it-happened-inside-genres" class="level2">
+<h2 class="anchored" data-anchor-id="it-happened-inside-genres">It happened inside genres</h2>
+<p>The usual explanation is the genre mix: rap, EDM and loop-based pop took over the charts, so the average song got simpler. Our data says that isn’t it.</p>
+<p><img src="figures/decomposition.png" class="img-fluid" alt="Stacked bars of decade-to-decade change in chord surprise, split into within-genre change, genre-mix change and interaction. After 1970 almost all of the change is within genres; from the 1970s to 2020–22 the within-genre part is −0.36 of a −0.47 total."></p>
+<p>We split each decade’s change into two parts. One is the change <em>within</em> each genre. The other is the change in <em>which</em> genres songs come from. From the 1970s to the 2020s, <strong>77% of the decline happened within genres</strong>. The genre-mix part is 7%, and its confidence interval includes zero.</p>
+<ul>
+<li><strong>The genres that changed most are the big ones.</strong> On a common scale, Christian/worship music (−0.89 SD), R&amp;B/soul (−0.86) and pop (−0.83) fell most. Country (−0.45) and rock (−0.36) fell less.</li>
+<li><strong>Several genres show no detectable change:</strong> metal, reggae, blues, punk and alternative. Musicals and soundtracks became slightly <em>more</em> complex.</li>
+<li><strong>Jazz, prog and gospel stay far above average but still decline.</strong> They resist in level, not in direction.</li>
+</ul>
+<p>Before 1970 the two parts cancel out. Genres became more harmonically adventurous in the 1960s, while the mix moved away from jazz and standards toward rock and folk. That is why the average barely moved before the 1970s peak.</p>
+</section>
+<section id="new-artists-and-one-big-decade" class="level2">
+<h2 class="anchored" data-anchor-id="new-artists-and-one-big-decade">New artists, and one big decade</h2>
+<p>Did established songwriters simplify, or were they replaced by new songwriters who wrote differently? Mostly the second. <strong>Within an artist’s own career, chord surprise fell by only 0.09 bits</strong> from 1975 to 2022, against 0.52 overall. Splitting the 1970s→2020s change by artist turnover, <strong>75% comes from artists who entered</strong>, 22% from continuing artists, and 3% from those who left.</p>
+<p>The decline was also uneven over time. It ran at a modest 0.04–0.08 bits per decade from the 1970s to the 2000s. <strong>From the 2000s to the 2010s it fell 0.20 bits</strong>, about 40% of the whole post-1970s decline. That is the one decade in which <strong>continuing artists simplified almost as much as newcomers</strong> (−0.085 vs −0.110). Something changed across the field, not just in who was writing. Loop-based production, streaming-era songwriting and worship music’s turn to congregational loops all fit the timing. We haven’t tested which, if any, is responsible.</p>
+</section>
+<section id="what-it-sounds-like-one-loop-and-sections-that-sound-alike" class="level2">
+<h2 class="anchored" data-anchor-id="what-it-sounds-like-one-loop-and-sections-that-sound-alike">What it sounds like: one loop, and sections that sound alike</h2>
+<p>Two concrete changes sit underneath the numbers. The first is a single loop.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="135" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 134;"><span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>axis <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/axis_loop.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">860</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">360</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> d <span class="op">&lt;</span> <span class="dv">2020</span> <span class="op">?</span> <span class="vs">`</span><span class="sc">${</span>d<span class="sc">}</span><span class="vs">s`</span> <span class="op">:</span> <span class="st">"2020–22"</span><span class="op">,</span> <span class="dt">padding</span><span class="op">:</span> <span class="fl">0.3</span>}<span class="op">,</span></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"% of songs whose main loop is I–V–vi–IV"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">percent</span><span class="op">:</span> <span class="kw">true</span>}<span class="op">,</span></span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">barY</span>(axis<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"decade"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"share"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> C<span class="op">.</span><span class="at">s1</span>})<span class="op">,</span></span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>(axis<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"decade"</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="dv">0</span><span class="op">,</span> d<span class="op">.</span><span class="at">lo</span>)<span class="op">,</span> <span class="dt">y2</span><span class="op">:</span> <span class="st">"hi"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> C<span class="op">.</span><span class="at">ink2</span>})<span class="op">,</span></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>])<span class="op">,</span></span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(axis<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointerX</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"decade"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"share"</span><span class="op">,</span></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">decade</span> <span class="op">&lt;</span> <span class="dv">2020</span> <span class="op">?</span> d<span class="op">.</span><span class="at">decade</span> <span class="op">+</span> <span class="st">"s"</span> <span class="op">:</span> <span class="st">"2020–22"</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>(d<span class="op">.</span><span class="at">share</span> <span class="op">*</span> <span class="dv">100</span>)<span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">% of </span><span class="sc">${</span>d<span class="op">.</span><span class="at">n</span><span class="op">.</span><span class="fu">toLocaleString</span>()<span class="sc">}</span><span class="vs"> songs`</span>}))</span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p class="figcap">
+Share of songs whose most-used 4-chord loop is I–V–vi–IV in any rotation (including vi–IV–I–V and its minor-key form, i–bVI–bIII–bVII), with 95% confidence intervals.
+</p>
+<ul>
+<li><strong>I–V–vi–IV went from almost absent (0.1% of songs in the late 1950s) to 1 song in 12 (8.5%)</strong> by 2020–22. It has been the most common main loop since the 2010s.</li>
+<li><strong>More songs are built on a loop:</strong> 45% of 1970s songs have a main loop covering at least half their chord changes, against 60% in 2020–22. But this isn’t songs shrinking to two chords. Two-chord vamps <em>declined</em>, from about 29% of songs in the 1960s to 15%. The loops that took over are four-chord loops, more and more often the same one.</li>
+</ul>
+<p><img src="figures/vocabulary.png" class="img-fluid" alt="Heatmap of the 24 most common Roman numerals by decade. vi rises from 6.9% to 15.9% of chord changes; iii from 1.8% to 4.8%; bVII peaks in the 1970s; secondary dominants such as V7/V and the chromatic bII fade."></p>
+<p>The chord vocabulary shows the same shift. <strong>The vi chord rose from 6.9% to 15.9% of all chord changes, and iii from 1.8% to 4.8%.</strong> Both are in the key. Chords borrowed from outside it declined: the rock-era bVII peaked at 4% in the 1970s and is back to 1.5%, and colour chords such as V7/V and bII have all but disappeared. Pop hasn’t run out of chords. It has concentrated on the ones in the I–V–vi–IV loop.</p>
+<p>The second change is structure. When we look at verses and choruses separately, the decline is smaller inside each section than across the whole song. The reason is that <strong>verse and chorus increasingly use the same chords</strong>:</p>
+<p><img src="figures/verse_chorus.png" class="img-fluid" alt="Bar chart: share of songs whose verse and chorus use exactly the same set of chords, by decade: 28% in the 1950s, 16% in the 1970s and 1980s, 33% in 2020–22."></p>
+<p>In the 1970s and 1980s, 16% of songs used exactly the same chord set for verse and chorus. In 2020–22 it is <strong>33%</strong>, often one loop under the whole song. Part of what made older songs less predictable was <em>contrast between sections</em>: a chorus that went somewhere the verse hadn’t.</p>
+<p>Sevenths and other extended chords also declined. The whole drop comes from <strong>fewer songs using any at all</strong> (down 16 points from 56% of songs in 1975). Songs that still use them use them as much as before.</p>
+</section>
+<section id="the-minor-turn" class="level2">
+<h2 class="anchored" data-anchor-id="the-minor-turn">The minor turn</h2>
+<p>Not everything moved toward “simple”. Minor keys, often described as sadder or darker, rose steadily.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="189" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 188;"><span id="cb4-189"><a href="#cb4-189" aria-hidden="true" tabindex="-1"></a>minor <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/minor_key.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb4-190"><a href="#cb4-190" aria-hidden="true" tabindex="-1"></a>svs <span class="op">=</span> <span class="fu">FileAttachment</span>(<span class="st">"data/minor_key_svs.csv"</span>)<span class="op">.</span><span class="fu">csv</span>({<span class="dt">typed</span><span class="op">:</span> <span class="kw">true</span>})</span>
+<span id="cb4-191"><a href="#cb4-191" aria-hidden="true" tabindex="-1"></a>minorLong <span class="op">=</span> minor<span class="op">.</span><span class="fu">flatMap</span>(d <span class="kw">=&gt;</span> [{<span class="dt">year</span><span class="op">:</span> d<span class="op">.</span><span class="at">year</span><span class="op">,</span> <span class="dt">series</span><span class="op">:</span> <span class="st">"all songs"</span><span class="op">,</span> <span class="dt">pct</span><span class="op">:</span> d<span class="op">.</span><span class="at">all_songs_pct</span>}<span class="op">,</span></span>
+<span id="cb4-192"><a href="#cb4-192" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">year</span><span class="op">:</span> d<span class="op">.</span><span class="at">year</span><span class="op">,</span> <span class="dt">series</span><span class="op">:</span> <span class="st">"Hot 100 songs"</span><span class="op">,</span> <span class="dt">pct</span><span class="op">:</span> d<span class="op">.</span><span class="at">hot100_pct</span>}])</span>
+<span id="cb4-193"><a href="#cb4-193" aria-hidden="true" tabindex="-1"></a>Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb4-194"><a href="#cb4-194" aria-hidden="true" tabindex="-1"></a>  <span class="dt">width</span><span class="op">:</span> <span class="dv">860</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">420</span><span class="op">,</span> <span class="dt">marginRight</span><span class="op">:</span> <span class="dv">110</span><span class="op">,</span> <span class="dt">marginLeft</span><span class="op">:</span> <span class="dv">50</span><span class="op">,</span></span>
+<span id="cb4-195"><a href="#cb4-195" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="kw">null</span><span class="op">,</span> <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="bu">String</span>(d)<span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">1955</span><span class="op">,</span> <span class="dv">2022</span>]}<span class="op">,</span></span>
+<span id="cb4-196"><a href="#cb4-196" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"% of songs in a minor key"</span><span class="op">,</span> <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span><span class="op">,</span> <span class="dt">domain</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">65</span>]}<span class="op">,</span></span>
+<span id="cb4-197"><a href="#cb4-197" aria-hidden="true" tabindex="-1"></a>  <span class="dt">color</span><span class="op">:</span> {<span class="dt">domain</span><span class="op">:</span> [<span class="st">"all songs"</span><span class="op">,</span> <span class="st">"Hot 100 songs"</span>]<span class="op">,</span> <span class="dt">range</span><span class="op">:</span> [C<span class="op">.</span><span class="at">s1</span><span class="op">,</span> C<span class="op">.</span><span class="at">s2</span>]}<span class="op">,</span></span>
+<span id="cb4-198"><a href="#cb4-198" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb4-199"><a href="#cb4-199" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">line</span>(minorLong<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"pct"</span><span class="op">,</span> <span class="dt">z</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span> <span class="dt">strokeWidth</span><span class="op">:</span> <span class="fl">2.2</span>})<span class="op">,</span></span>
+<span id="cb4-200"><a href="#cb4-200" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(minorLong<span class="op">,</span> Plot<span class="op">.</span><span class="fu">selectLast</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"pct"</span><span class="op">,</span> <span class="dt">z</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span></span>
+<span id="cb4-201"><a href="#cb4-201" aria-hidden="true" tabindex="-1"></a>      <span class="dt">dx</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">textAnchor</span><span class="op">:</span> <span class="st">"start"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> C<span class="op">.</span><span class="at">ink2</span>}))<span class="op">,</span></span>
+<span id="cb4-202"><a href="#cb4-202" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(svs<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"year_mid"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"svs_minor_pct"</span><span class="op">,</span> <span class="dt">symbol</span><span class="op">:</span> <span class="st">"square"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> C<span class="op">.</span><span class="at">ink</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">5</span>})<span class="op">,</span></span>
+<span id="cb4-203"><a href="#cb4-203" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleX</span>(svs<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year_mid</span> <span class="op">+</span> <span class="fl">0.8</span><span class="op">,</span> <span class="dt">y1</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">ours_top40_minor_pct</span> <span class="op">-</span> d<span class="op">.</span><span class="at">ours_half_ci</span><span class="op">,</span></span>
+<span id="cb4-204"><a href="#cb4-204" aria-hidden="true" tabindex="-1"></a>      <span class="dt">y2</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">ours_top40_minor_pct</span> <span class="op">+</span> d<span class="op">.</span><span class="at">ours_half_ci</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> C<span class="op">.</span><span class="at">ink2</span>})<span class="op">,</span></span>
+<span id="cb4-205"><a href="#cb4-205" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">dot</span>(svs<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">year_mid</span> <span class="op">+</span> <span class="fl">0.8</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"ours_top40_minor_pct"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"white"</span><span class="op">,</span></span>
+<span id="cb4-206"><a href="#cb4-206" aria-hidden="true" tabindex="-1"></a>      <span class="dt">stroke</span><span class="op">:</span> C<span class="op">.</span><span class="at">ink2</span><span class="op">,</span> <span class="dt">r</span><span class="op">:</span> <span class="dv">4</span>})<span class="op">,</span></span>
+<span id="cb4-207"><a href="#cb4-207" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(minorLong<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"year"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"pct"</span><span class="op">,</span> <span class="dt">z</span><span class="op">:</span> <span class="st">"series"</span><span class="op">,</span></span>
+<span id="cb4-208"><a href="#cb4-208" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">series</span><span class="sc">}</span><span class="vs">, </span><span class="sc">${</span>d<span class="op">.</span><span class="at">year</span><span class="sc">}</span><span class="vs">: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">pct</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">1</span>)<span class="sc">}</span><span class="vs">% minor`</span>}))<span class="op">,</span></span>
+<span id="cb4-209"><a href="#cb4-209" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">tip</span>(svs<span class="op">,</span> Plot<span class="op">.</span><span class="fu">pointer</span>({<span class="dt">x</span><span class="op">:</span> <span class="st">"year_mid"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"svs_minor_pct"</span><span class="op">,</span></span>
+<span id="cb4-210"><a href="#cb4-210" aria-hidden="true" tabindex="-1"></a>      <span class="dt">title</span><span class="op">:</span> d <span class="kw">=&gt;</span> <span class="vs">`</span><span class="sc">${</span>d<span class="op">.</span><span class="at">block</span><span class="sc">}</span><span class="vs"> year-end top 40</span><span class="sc">\n</span><span class="vs">by ear: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">svs_minor_pct</span><span class="sc">}</span><span class="vs">% minor</span><span class="sc">\n</span><span class="vs">our estimate: </span><span class="sc">${</span>d<span class="op">.</span><span class="at">ours_top40_minor_pct</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">0</span>)<span class="sc">}</span><span class="vs">% (</span><span class="sc">${</span>d<span class="op">.</span><span class="at">top40_matched</span><span class="sc">}</span><span class="vs"> songs matched)`</span>}))</span>
+<span id="cb4-211"><a href="#cb4-211" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb4-212"><a href="#cb4-212" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-4-4" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div>
+<p class="figcap">
+Share of songs in a minor key (3-year rolling). Black squares: Schellenberg &amp; von Scheve (2012), who judged the year-end top-40 hits by ear. Open circles: our estimate for the same top-40 songs, with 95% intervals.
+</p>
+<ul>
+<li><strong>The minor-key share roughly tripled</strong>, from 8% of songs in the late 1950s to 24% today.</li>
+<li><strong>Among songs on the Billboard Hot 100 the shift was bigger</strong>, from 2% to about 37% in the 2010s, peaking near 44% around 2017. Since the 1990s, charting songs have been more often minor than songs overall.</li>
+<li><strong>An independent check agrees, with one exception.</strong> Schellenberg and von Scheve had trained listeners judge the key of each year-end top-40 hit by ear. For 1965–1999 their figures fall inside our intervals for the same songs. For 2005–09 they hear 57.5% minor where we estimate 37%. Part of the gap is the I–V–vi–IV loop itself: the same four chords can be heard as a major key or as its relative minor, and listeners and chord labels can disagree.</li>
+</ul>
+</section>
+<section id="can-user-written-chord-charts-be-trusted" class="level2">
+<h2 class="anchored" data-anchor-id="can-user-written-chord-charts-be-trusted">Can user-written chord charts be trusted?</h2>
+<p>Chord charts on the web are written by fans, not musicologists. We checked them two ways.</p>
+<p><img src="figures/validation.png" class="img-fluid" alt="Left: chord surprise trend 1958–1991 from expert McGill annotations and from user tabs, both rising to the mid-1970s then declining. Right: per-song differences between tabs and expert transcriptions; chord surprise, loops and out-of-key chords show no bias, while tabs show fewer sevenths, slightly fewer distinct chords and more conventional moves."></p>
+<p><strong>Against experts.</strong> The McGill Billboard corpus has expert transcriptions of 740 chart hits from 1958–1991. For the 322 songs that are in both, the tabs are <strong>unbiased on chord surprise</strong>: the average difference is +0.02 bits (±0.09). They also agree on loops and out-of-key chords. Tabs do leave out colour: they show <strong>40% fewer sevenths</strong> than the experts heard, and slightly fewer distinct chords. That gap didn’t change over 1958–1991, so it affects the levels but not the trends. Tabs also aren’t shorthand: they match the experts’ full transcriptions far better than a version with repeats collapsed. The experts show the <strong>same rise to the mid-1970s and then decline</strong>. The catch is that McGill stops in 1991, so no expert corpus covers the big 2000s→2010s step.</p>
+<p><strong>Against our own choices.</strong> We re-ran the three main results 12 ways:</p>
+<ul>
+<li>dropping songs whose release date might be a reissue</li>
+<li>dropping songs whose key estimate is uncertain</li>
+<li>using verse-only or chorus-only measures</li>
+<li>adding very short songs back</li>
+<li>dropping every possible cover version</li>
+<li>using only Hot 100 songs, or weighting them by weeks on the chart</li>
+<li>including the partial year 2023</li>
+<li>changing the length control</li>
+</ul>
+<p>The three results are the decline, the within-genre share, and the chart-success link below. <strong>32 of 36 combinations pass</strong> our pre-set rule: same direction, confidence interval excluding zero, and within ±50% of the main estimate. Two of the four that fail are cases where the decline gets <em>bigger</em>. Among Hot 100 songs it is <strong>2.4 times steeper</strong>. The other two are the verse-only checks, explained above.</p>
+</section>
+<section id="do-predictable-songs-do-better" class="level2">
+<h2 class="anchored" data-anchor-id="do-predictable-songs-do-better">Do predictable songs do better?</h2>
+<p>Among the <strong>9,182 Hot 100 hits</strong> in our data, compared with hits from the same year and genre, the more predictable ones lasted slightly longer on the chart. Each standard deviation lower chord surprise goes with about 5% more weeks, and with slightly higher peaks. The link holds when we compare an artist’s own hits with each other, so it isn’t simply that stars write simpler songs. There’s no “sweet spot” at moderate complexity: the most predictable fifth of hits stands out, and the rest are flat.</p>
+<p><img src="figures/success_era.png" class="img-fluid" alt="Dot plot of the % change in weeks on the Hot 100 per standard deviation more chord surprise, by debut era. Near zero before 1990; about −6% in 1990–2004 and −16% in 2005–2022 across all hits; within artists −2% to −10%."></p>
+<p>The link is <strong>recent</strong>. Before 1990, complex and simple hits lasted equally long. Since 2005, each standard deviation more chord surprise goes with about <strong>16% fewer weeks</strong> on the chart. The link is about 10% when we compare an artist’s own songs. This is an association, not a cause. Repetitive songs may suit streaming-era playlists and repeat listening, and since 2012 the chart has counted on-demand streams. But we can’t separate the harmony from everything else that comes with a song.</p>
+</section>
+<section id="what-we-wont-claim" class="level2">
+<h2 class="anchored" data-anchor-id="what-we-wont-claim">What we won’t claim</h2>
+<ul>
+<li><strong>That music got worse.</strong> Predictability is a description. Many of the most loved songs ever written use three or four chords.</li>
+<li><strong>That harmony explains popularity.</strong> The chart link is small, recent and correlational.</li>
+<li><strong>Anything about melody, rhythm, production or lyrics.</strong> We measured chords only.</li>
+<li><strong>That these are trends in recordings.</strong> They are trends in fan-written chord charts. Experts confirm the trends up to 1991. After that we rely on the tabs alone.</li>
+<li><strong>That the corpus is all of popular music.</strong> It contains songs that someone bothered to chart for guitar. That favours guitar-friendly and popular music, and it covers recent decades much more densely than early ones.</li>
+<li><strong>Exact keys.</strong> Keys are estimated from the chords: right 83% of the time for the tonic and 93% for major vs minor on the expert songs. One song in five carries an “uncertain” flag.</li>
+</ul>
+<p>Want to see where a particular song or artist sits? <strong><a href="./explorer.html">Find your song →</a></strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Methods and data
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Data.</strong></p>
+<ul>
+<li><strong>Chordonomicon</strong> (Kantarelis et al., 2024; CC BY-NC 4.0): about 680,000 user-submitted chord charts with Spotify IDs. After filters:
+<ul>
+<li>dropped: charts with fewer than 8 chord changes, and mislinked Spotify IDs</li>
+<li>same-artist duplicates collapsed</li>
+<li>658,242 songs kept, of which 410,908 have a release year in 1955–2022</li>
+</ul></li>
+<li><strong>Release dates</strong> were checked against MusicBrainz, using the second-earliest distinct release so that one misdated release can’t set the year. They were also checked against each song’s first week on the Billboard Hot 100. Possible reissue dates are flagged.</li>
+<li><strong>Titles and artist names</strong> come from Spotify and MusicBrainz.</li>
+<li><strong>Genres:</strong> 19 groups built from Spotify’s artist sub-genres.</li>
+<li><strong>Matching:</strong> 9,343 songs matched to the Hot 100 (about 99.8% precision on a hand-checked sample). 322 matched to the McGill Billboard corpus (Burgoyne et al., 2011), all checked by hand.</li>
+</ul>
+<p><strong>Chords and keys.</strong></p>
+<ul>
+<li>One parser handles both chord grammars. Only 1 token in 52 million failed to parse.</li>
+<li>Keys are estimated with a model trained on McGill’s expert keys (5-fold cross-validated): 83.4% exact tonic, 92.9% major/minor agreement.</li>
+<li>Chords become Roman numerals with diatonic, secondary-dominant, borrowed and chromatic categories.</li>
+</ul>
+<p><strong>Measures</strong> (per song):</p>
+<ul>
+<li>Chord surprise: online surprisal under a short-term model of the song’s own previous chords, as in IDyOM, averaged over up to five 32-chord windows.</li>
+<li>Distinct chords per window.</li>
+<li>Share of chord changes covered by the song’s most-used 4-chord loop.</li>
+<li>Out-of-key share.</li>
+<li>7th/extended share.</li>
+<li>Corpus surprisal: how unusual the song’s chord moves are under a model trained on a balanced sample of other songs.</li>
+</ul>
+<p><strong>Models.</strong></p>
+<ul>
+<li><strong>Trends:</strong> regression on a natural cubic spline of release year, with standard errors clustered by artist. Genre-adjusted and within-artist versions are reported alongside.</li>
+<li><strong>Genre decomposition:</strong> shift-share, with a 200-replicate artist bootstrap.</li>
+<li><strong>Artist decomposition:</strong> Melitz–Polanec (continuing / entering / exiting artists).</li>
+<li><strong>Chart success:</strong> within debut-year and genre cohorts (and within artists), with artist-clustered errors. The inverted-U check is Simonsohn’s two-lines test.</li>
+</ul>
+<p><strong>Reproducibility.</strong> Everything here is rebuilt from the raw sources with <code>make all</code>. The code, tests (250) and detailed write-ups for every step are in the project repository under <code>docs/models/</code>. Only derived per-song measures are published. The original chord charts are not redistributed.</p>
+<p><strong>Sources.</strong></p>
+<ul>
+<li>Schellenberg, E. G., &amp; von Scheve, C. (2012). Emotional cues in American popular music: Five decades of the Top 40. <em>Psychology of Aesthetics, Creativity, and the Arts</em>, 6(3), 196–203.</li>
+<li>Burgoyne, J. A., Wild, J., &amp; Fujinaga, I. (2011). An expert ground-truth set for audio chord recognition and music analysis. <em>ISMIR</em>.</li>
+<li>Simonsohn, U. (2018). Two lines: A valid alternative to the invalid testing of U-shaped relationships with quadratic regressions. <em>AMPPS</em>, 1(4), 538–555.</li>
+<li>Melitz, M. J., &amp; Polanec, S. (2015). Dynamic Olley–Pakes productivity decomposition with entry and exit. <em>RAND Journal of Economics</em>, 46(2), 362–375.</li>
+</ul>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IkMgPSAoe2luazogXCIjMGIwYjBiXCIsIGluazI6IFwiIzUyNTE0ZVwiLCBzMTogXCIjMmE3OGQ2XCIsIHMyOiBcIiNlYjY4MzRcIiwgczM6IFwiIzFiYWY3YVwiLFxuICAgICAgczQ6IFwiI2VkYTEwMFwiLCBzNTogXCIjZTg3YmE0XCIsIGJhbmQ6IFwiI2NjZTNmZFwifSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMiIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6Imhlcm8gPSBGaWxlQXR0YWNobWVudChcImRhdGEvaGVyby5jc3ZcIikuY3N2KHt0eXBlZDogdHJ1ZX0pXG4vLyBlbmQgbGFiZWxzIG51ZGdlZCBhcGFydCBzbyBuZWlnaGJvdXJpbmcgbGluZXMnIGxhYmVscyBkb24ndCBvdmVybGFwXG5oZXJvRW5kcyA9IHtcbiAgY29uc3QgbGFzdCA9IEFycmF5LmZyb20oZDMuZ3JvdXAoaGVybywgZCA9PiBkLnNlcmllcyksIChbc2VyaWVzLCB2XSkgPT5cbiAgICAoe3NlcmllcywgeWVhcjogZDMubWF4KHYsIGQgPT4gZC55ZWFyKSwgeTogdi5hdCgtMSkuZXN0fSkpLnNvcnQoKGEsIGIpID0+IGEueSAtIGIueSk7XG4gIGZvciAobGV0IGkgPSAxOyBpIDwgbGFzdC5sZW5ndGg7IGkrKykgbGFzdFtpXS55ID0gTWF0aC5tYXgobGFzdFtpXS55LCBsYXN0W2kgLSAxXS55ICsgMC4wNDUpO1xuICByZXR1cm4gbGFzdDtcbn1cbmhlcm9Db2xvcnMgPSBuZXcgTWFwKFtbXCJhbGwgc29uZ3NcIiwgQy5pbmtdLCBbXCJwb3BcIiwgQy5zMV0sIFtcInJvY2tcIiwgQy5zMl0sIFtcImNvdW50cnlcIiwgQy5zM10sXG4gIFtcInImYi9zb3VsXCIsIEMuczRdLCBbXCJhbHRlcm5hdGl2ZVwiLCBDLnM1XV0pXG5QbG90LnBsb3Qoe1xuICB3aWR0aDogODYwLCBoZWlnaHQ6IDQ0MCwgbWFyZ2luUmlnaHQ6IDkwLCBtYXJnaW5MZWZ0OiA1MCxcbiAgeDoge2xhYmVsOiBudWxsLCB0aWNrRm9ybWF0OiBkID0+IFN0cmluZyhkKSwgZG9tYWluOiBbMTk1NSwgMjAyMl19LFxuICB5OiB7bGFiZWw6IFwiQ2hvcmQgc3VycHJpc2UgKGJpdHMgcGVyIGNob3JkKTogbG93ZXIgPSBtb3JlIHByZWRpY3RhYmxlXCIsIGdyaWQ6IHRydWV9LFxuICBjb2xvcjoge2RvbWFpbjogWy4uLmhlcm9Db2xvcnMua2V5cygpXSwgcmFuZ2U6IFsuLi5oZXJvQ29sb3JzLnZhbHVlcygpXX0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5hcmVhWShoZXJvLmZpbHRlcihkID0+IGQuc2VyaWVzID09PSBcImFsbCBzb25nc1wiKSxcbiAgICAgIHt4OiBcInllYXJcIiwgeTE6IFwibG9cIiwgeTI6IFwiaGlcIiwgZmlsbDogQy5pbmssIGZpbGxPcGFjaXR5OiAwLjEyfSksXG4gICAgUGxvdC5saW5lKGhlcm8uZmlsdGVyKGQgPT4gZC5zZXJpZXMgIT09IFwiYWxsIHNvbmdzXCIpLFxuICAgICAge3g6IFwieWVhclwiLCB5OiBcImVzdFwiLCB6OiBcInNlcmllc1wiLCBzdHJva2U6IFwic2VyaWVzXCIsIHN0cm9rZVdpZHRoOiAxLjh9KSxcbiAgICBQbG90LmxpbmUoaGVyby5maWx0ZXIoZCA9PiBkLnNlcmllcyA9PT0gXCJhbGwgc29uZ3NcIiksXG4gICAgICB7eDogXCJ5ZWFyXCIsIHk6IFwiZXN0XCIsIHN0cm9rZTogQy5pbmssIHN0cm9rZVdpZHRoOiAzLjV9KSxcbiAgICBQbG90LnRleHQoaGVyb0VuZHMsIHt4OiBcInllYXJcIiwgeTogXCJ5XCIsIHRleHQ6IFwic2VyaWVzXCIsIGR4OiA2LCB0ZXh0QW5jaG9yOiBcInN0YXJ0XCIsXG4gICAgICBmaWxsOiBDLmluazJ9KSxcbiAgICBQbG90LnRpcChoZXJvLCBQbG90LnBvaW50ZXIoe3g6IFwieWVhclwiLCB5OiBcImVzdFwiLCB6OiBcInNlcmllc1wiLFxuICAgICAgdGl0bGU6IGQgPT4gYCR7ZC5zZXJpZXN9LCAke2QueWVhcn06ICR7ZC5lc3QudG9GaXhlZCgyKX0gYml0c2B9KSlcbiAgXVxufSlcbiJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMyIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6ImF4aXMgPSBGaWxlQXR0YWNobWVudChcImRhdGEvYXhpc19sb29wLmNzdlwiKS5jc3Yoe3R5cGVkOiB0cnVlfSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA4NjAsIGhlaWdodDogMzYwLCBtYXJnaW5MZWZ0OiA1MCxcbiAgeDoge2xhYmVsOiBudWxsLCB0aWNrRm9ybWF0OiBkID0+IGQgPCAyMDIwID8gYCR7ZH1zYCA6IFwiMjAyMOKAkzIyXCIsIHBhZGRpbmc6IDAuM30sXG4gIHk6IHtsYWJlbDogXCIlIG9mIHNvbmdzIHdob3NlIG1haW4gbG9vcCBpcyBJ4oCTVuKAk3Zp4oCTSVZcIiwgZ3JpZDogdHJ1ZSwgcGVyY2VudDogdHJ1ZX0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5iYXJZKGF4aXMsIHt4OiBcImRlY2FkZVwiLCB5OiBcInNoYXJlXCIsIGZpbGw6IEMuczF9KSxcbiAgICBQbG90LnJ1bGVYKGF4aXMsIHt4OiBcImRlY2FkZVwiLCB5MTogZCA9PiBNYXRoLm1heCgwLCBkLmxvKSwgeTI6IFwiaGlcIiwgc3Ryb2tlOiBDLmluazJ9KSxcbiAgICBQbG90LnJ1bGVZKFswXSksXG4gICAgUGxvdC50aXAoYXhpcywgUGxvdC5wb2ludGVyWCh7eDogXCJkZWNhZGVcIiwgeTogXCJzaGFyZVwiLFxuICAgICAgdGl0bGU6IGQgPT4gYCR7ZC5kZWNhZGUgPCAyMDIwID8gZC5kZWNhZGUgKyBcInNcIiA6IFwiMjAyMOKAkzIyXCJ9OiAkeyhkLnNoYXJlICogMTAwKS50b0ZpeGVkKDEpfSUgb2YgJHtkLm4udG9Mb2NhbGVTdHJpbmcoKX0gc29uZ3NgfSkpXG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTQiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJtaW5vciA9IEZpbGVBdHRhY2htZW50KFwiZGF0YS9taW5vcl9rZXkuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxuc3ZzID0gRmlsZUF0dGFjaG1lbnQoXCJkYXRhL21pbm9yX2tleV9zdnMuY3N2XCIpLmNzdih7dHlwZWQ6IHRydWV9KVxubWlub3JMb25nID0gbWlub3IuZmxhdE1hcChkID0+IFt7eWVhcjogZC55ZWFyLCBzZXJpZXM6IFwiYWxsIHNvbmdzXCIsIHBjdDogZC5hbGxfc29uZ3NfcGN0fSxcbiAge3llYXI6IGQueWVhciwgc2VyaWVzOiBcIkhvdCAxMDAgc29uZ3NcIiwgcGN0OiBkLmhvdDEwMF9wY3R9XSlcblBsb3QucGxvdCh7XG4gIHdpZHRoOiA4NjAsIGhlaWdodDogNDIwLCBtYXJnaW5SaWdodDogMTEwLCBtYXJnaW5MZWZ0OiA1MCxcbiAgeDoge2xhYmVsOiBudWxsLCB0aWNrRm9ybWF0OiBkID0+IFN0cmluZyhkKSwgZG9tYWluOiBbMTk1NSwgMjAyMl19LFxuICB5OiB7bGFiZWw6IFwiJSBvZiBzb25ncyBpbiBhIG1pbm9yIGtleVwiLCBncmlkOiB0cnVlLCBkb21haW46IFswLCA2NV19LFxuICBjb2xvcjoge2RvbWFpbjogW1wiYWxsIHNvbmdzXCIsIFwiSG90IDEwMCBzb25nc1wiXSwgcmFuZ2U6IFtDLnMxLCBDLnMyXX0sXG4gIG1hcmtzOiBbXG4gICAgUGxvdC5saW5lKG1pbm9yTG9uZywge3g6IFwieWVhclwiLCB5OiBcInBjdFwiLCB6OiBcInNlcmllc1wiLCBzdHJva2U6IFwic2VyaWVzXCIsIHN0cm9rZVdpZHRoOiAyLjJ9KSxcbiAgICBQbG90LnRleHQobWlub3JMb25nLCBQbG90LnNlbGVjdExhc3Qoe3g6IFwieWVhclwiLCB5OiBcInBjdFwiLCB6OiBcInNlcmllc1wiLCB0ZXh0OiBcInNlcmllc1wiLFxuICAgICAgZHg6IDYsIHRleHRBbmNob3I6IFwic3RhcnRcIiwgZmlsbDogQy5pbmsyfSkpLFxuICAgIFBsb3QuZG90KHN2cywge3g6IFwieWVhcl9taWRcIiwgeTogXCJzdnNfbWlub3JfcGN0XCIsIHN5bWJvbDogXCJzcXVhcmVcIiwgZmlsbDogQy5pbmssIHI6IDV9KSxcbiAgICBQbG90LnJ1bGVYKHN2cywge3g6IGQgPT4gZC55ZWFyX21pZCArIDAuOCwgeTE6IGQgPT4gZC5vdXJzX3RvcDQwX21pbm9yX3BjdCAtIGQub3Vyc19oYWxmX2NpLFxuICAgICAgeTI6IGQgPT4gZC5vdXJzX3RvcDQwX21pbm9yX3BjdCArIGQub3Vyc19oYWxmX2NpLCBzdHJva2U6IEMuaW5rMn0pLFxuICAgIFBsb3QuZG90KHN2cywge3g6IGQgPT4gZC55ZWFyX21pZCArIDAuOCwgeTogXCJvdXJzX3RvcDQwX21pbm9yX3BjdFwiLCBmaWxsOiBcIndoaXRlXCIsXG4gICAgICBzdHJva2U6IEMuaW5rMiwgcjogNH0pLFxuICAgIFBsb3QudGlwKG1pbm9yTG9uZywgUGxvdC5wb2ludGVyKHt4OiBcInllYXJcIiwgeTogXCJwY3RcIiwgejogXCJzZXJpZXNcIixcbiAgICAgIHRpdGxlOiBkID0+IGAke2Quc2VyaWVzfSwgJHtkLnllYXJ9OiAke2QucGN0LnRvRml4ZWQoMSl9JSBtaW5vcmB9KSksXG4gICAgUGxvdC50aXAoc3ZzLCBQbG90LnBvaW50ZXIoe3g6IFwieWVhcl9taWRcIiwgeTogXCJzdnNfbWlub3JfcGN0XCIsXG4gICAgICB0aXRsZTogZCA9PiBgJHtkLmJsb2NrfSB5ZWFyLWVuZCB0b3AgNDBcXG5ieSBlYXI6ICR7ZC5zdnNfbWlub3JfcGN0fSUgbWlub3JcXG5vdXIgZXN0aW1hdGU6ICR7ZC5vdXJzX3RvcDQwX21pbm9yX3BjdC50b0ZpeGVkKDApfSUgKCR7ZC50b3A0MF9tYXRjaGVkfSBzb25ncyBtYXRjaGVkKWB9KSlcbiAgXVxufSlcbiJ9XX0=
+</script>
+<script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../..";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/johnpospisil\.github\.io\/harmonic-simplification\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

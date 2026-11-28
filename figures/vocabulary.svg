@@ -1,0 +1,897 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="684pt" height="648pt" viewBox="0 0 684 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-27T16:42:13.783580</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 648 
+L 684 648 
+L 684 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 68.4 602.64 
+L 585.504 602.64 
+L 585.504 71.28 
+L 68.4 71.28 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p694b721576)">
+    <image xlink:href="data:image/png;base64,
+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zAAAAAAAJwRkAAAAAgITgDAAAAABAQnAGAAAAACAhOAMAAAAAkBCcAQAAAABICM4AAAAAACQEZwAAAAAAEoIzAAAAAAAJwRkAAAAAgITgDAAAAABAQnAGAAAAACAhOAMAAAAAkBCcAQAAAABICM4AAAAAACQEZwAAAAAAEoIzAAAAAAAJwRkAAAAAgITgDAAAAABAQnAGAAAAACAhOAMAAAAAkBCcAQAAAABICM4AAAAAACQEZwAAAAAAEoIzAAAAAAAJwRkAAAAAgITgDAAAAABAQnAGAAAAACAhOAMAAAAAkBCcAQAAAABICM4AAAAAACQEZwAAAAAAEoIzAAAAAAAJwRkAAAAAgITgDAAAAABAQnAGAAAAACAhOAMAAAAAkBCcAQAAAABICM4AAAAAACQEZwAAAAAAEoIzAAAAAAAJwRkAAAAAgITgDAAAAABAQnAGAAAAACAhOAMAAAAAkBCcAQAAAABICM4AAAAAACQEZwAAAAAAEoIzAAAAAAAJwRkAAAAAgITgDAAAAABAQnAGAAAAACAhOAMAAAAAkBCcAQAAAABICM4AAAAAACQEZwAAAAAAFoU/mE4qSDaYJF4AAAAASUVORK5CYII=" id="imagef2ef334f7a" transform="scale(1 -1) translate(0 -531.36)" x="68.4" y="-71.28" width="516.96" height="531.36"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="100.719" y="65.863" transform="rotate(-0 100.719 65.863)">1950s</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="165.357" y="65.863" transform="rotate(-0 165.357 65.863)">1960s</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="229.995" y="65.863" transform="rotate(-0 229.995 65.863)">1970s</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="294.633" y="65.863" transform="rotate(-0 294.633 65.863)">1980s</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="359.271" y="65.863" transform="rotate(-0 359.271 65.863)">1990s</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="423.909" y="65.863" transform="rotate(-0 423.909 65.863)">2000s</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7"/>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="488.547" y="65.863" transform="rotate(-0 488.547 65.863)">2010s</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8"/>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="553.185" y="65.863" transform="rotate(-0 553.185 65.863)">2020–22</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="86.634" transform="rotate(-0 64.9 86.634)">I</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="108.774" transform="rotate(-0 64.9 108.774)">IV</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="130.914" transform="rotate(-0 64.9 130.914)">V</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="153.054" transform="rotate(-0 64.9 153.054)">vi</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="175.194" transform="rotate(-0 64.9 175.194)">ii</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="text_14">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="197.334" transform="rotate(-0 64.9 197.334)">iii</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="text_15">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="219.474" transform="rotate(-0 64.9 219.474)">bVII</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="text_16">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="241.614" transform="rotate(-0 64.9 241.614)">II</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="text_17">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="263.754" transform="rotate(-0 64.9 263.754)">III</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="text_18">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="285.894" transform="rotate(-0 64.9 285.894)">VI</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="text_19">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="308.034" transform="rotate(-0 64.9 308.034)">bIII</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="text_20">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="330.174" transform="rotate(-0 64.9 330.174)">bVI</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="text_21">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="352.314" transform="rotate(-0 64.9 352.314)">iv</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="text_22">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="374.454" transform="rotate(-0 64.9 374.454)">v</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="text_23">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="396.594" transform="rotate(-0 64.9 396.594)">i</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="text_24">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="418.734" transform="rotate(-0 64.9 418.734)">bII</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="text_25">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="440.874" transform="rotate(-0 64.9 440.874)">V/V</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="text_26">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="463.014" transform="rotate(-0 64.9 463.014)">#IV</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="text_27">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="485.154" transform="rotate(-0 64.9 485.154)">V7/V</text>
+     </g>
+    </g>
+    <g id="ytick_20">
+     <g id="text_28">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="507.294" transform="rotate(-0 64.9 507.294)">VII</text>
+     </g>
+    </g>
+    <g id="ytick_21">
+     <g id="text_29">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="529.434" transform="rotate(-0 64.9 529.434)">vii</text>
+     </g>
+    </g>
+    <g id="ytick_22">
+     <g id="text_30">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="551.574" transform="rotate(-0 64.9 551.574)">V/vi</text>
+     </g>
+    </g>
+    <g id="ytick_23">
+     <g id="text_31">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="573.714" transform="rotate(-0 64.9 573.714)">V7/vi</text>
+     </g>
+    </g>
+    <g id="ytick_24">
+     <g id="text_32">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="64.9" y="595.854" transform="rotate(-0 64.9 595.854)">V7/ii</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 68.4 602.64 
+L 585.504 602.64 
+" style="fill: none; stroke: #c3c2b7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="85.12125" transform="rotate(-0 100.719 85.12125)">30.9</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="85.12125" transform="rotate(-0 165.357 85.12125)">28.3</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="85.12125" transform="rotate(-0 229.995 85.12125)">25.8</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="85.12125" transform="rotate(-0 294.633 85.12125)">23.6</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="85.12125" transform="rotate(-0 359.271 85.12125)">24.5</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="85.12125" transform="rotate(-0 423.909 85.12125)">23.5</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="85.12125" transform="rotate(-0 488.547 85.12125)">23.4</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="85.12125" transform="rotate(-0 553.185 85.12125)">23.0</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="107.26125" transform="rotate(-0 100.719 107.26125)">16.8</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="107.26125" transform="rotate(-0 165.357 107.26125)">18.3</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="107.26125" transform="rotate(-0 229.995 107.26125)">18.9</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="107.26125" transform="rotate(-0 294.633 107.26125)">19.0</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="107.26125" transform="rotate(-0 359.271 107.26125)">19.8</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="107.26125" transform="rotate(-0 423.909 107.26125)">19.9</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="107.26125" transform="rotate(-0 488.547 107.26125)">20.3</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="107.26125" transform="rotate(-0 553.185 107.26125)">20.6</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="129.40125" transform="rotate(-0 100.719 129.40125)">19.1</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="129.40125" transform="rotate(-0 165.357 129.40125)">17.7</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="129.40125" transform="rotate(-0 229.995 129.40125)">17.2</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="129.40125" transform="rotate(-0 294.633 129.40125)">17.9</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="129.40125" transform="rotate(-0 359.271 129.40125)">18.5</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="129.40125" transform="rotate(-0 423.909 129.40125)">18.6</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="129.40125" transform="rotate(-0 488.547 129.40125)">18.2</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="129.40125" transform="rotate(-0 553.185 129.40125)">17.9</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="100.719" y="151.54125" transform="rotate(-0 100.719 151.54125)">6.9</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="165.357" y="151.54125" transform="rotate(-0 165.357 151.54125)">8.1</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="229.995" y="151.54125" transform="rotate(-0 229.995 151.54125)">8.6</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="151.54125" transform="rotate(-0 294.633 151.54125)">10.9</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="151.54125" transform="rotate(-0 359.271 151.54125)">10.7</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="151.54125" transform="rotate(-0 423.909 151.54125)">12.9</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="151.54125" transform="rotate(-0 488.547 151.54125)">15.6</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="151.54125" transform="rotate(-0 553.185 151.54125)">15.9</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="173.68125" transform="rotate(-0 100.719 173.68125)">5.8</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="173.68125" transform="rotate(-0 165.357 173.68125)">4.9</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="173.68125" transform="rotate(-0 229.995 173.68125)">5.4</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="173.68125" transform="rotate(-0 294.633 173.68125)">5.3</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="173.68125" transform="rotate(-0 359.271 173.68125)">5.3</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="173.68125" transform="rotate(-0 423.909 173.68125)">5.6</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="173.68125" transform="rotate(-0 488.547 173.68125)">5.8</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="173.68125" transform="rotate(-0 553.185 173.68125)">6.0</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="100.719" y="195.82125" transform="rotate(-0 100.719 195.82125)">1.8</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="165.357" y="195.82125" transform="rotate(-0 165.357 195.82125)">2.4</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="195.82125" transform="rotate(-0 229.995 195.82125)">3.0</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="195.82125" transform="rotate(-0 294.633 195.82125)">3.3</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="195.82125" transform="rotate(-0 359.271 195.82125)">3.1</text>
+   </g>
+   <g id="text_78">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="195.82125" transform="rotate(-0 423.909 195.82125)">3.7</text>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="195.82125" transform="rotate(-0 488.547 195.82125)">4.6</text>
+   </g>
+   <g id="text_80">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="195.82125" transform="rotate(-0 553.185 195.82125)">4.8</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="100.719" y="217.96125" transform="rotate(-0 100.719 217.96125)">1.4</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="217.96125" transform="rotate(-0 165.357 217.96125)">3.4</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="217.96125" transform="rotate(-0 229.995 217.96125)">4.0</text>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="217.96125" transform="rotate(-0 294.633 217.96125)">3.8</text>
+   </g>
+   <g id="text_85">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="217.96125" transform="rotate(-0 359.271 217.96125)">3.2</text>
+   </g>
+   <g id="text_86">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="423.909" y="217.96125" transform="rotate(-0 423.909 217.96125)">2.4</text>
+   </g>
+   <g id="text_87">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="217.96125" transform="rotate(-0 488.547 217.96125)">1.6</text>
+   </g>
+   <g id="text_88">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="217.96125" transform="rotate(-0 553.185 217.96125)">1.5</text>
+   </g>
+   <g id="text_89">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="100.719" y="240.10125" transform="rotate(-0 100.719 240.10125)">1.6</text>
+   </g>
+   <g id="text_90">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="240.10125" transform="rotate(-0 165.357 240.10125)">2.1</text>
+   </g>
+   <g id="text_91">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="240.10125" transform="rotate(-0 229.995 240.10125)">2.8</text>
+   </g>
+   <g id="text_92">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="240.10125" transform="rotate(-0 294.633 240.10125)">3.0</text>
+   </g>
+   <g id="text_93">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="240.10125" transform="rotate(-0 359.271 240.10125)">2.6</text>
+   </g>
+   <g id="text_94">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="240.10125" transform="rotate(-0 423.909 240.10125)">2.4</text>
+   </g>
+   <g id="text_95">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="240.10125" transform="rotate(-0 488.547 240.10125)">2.2</text>
+   </g>
+   <g id="text_96">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="240.10125" transform="rotate(-0 553.185 240.10125)">2.2</text>
+   </g>
+   <g id="text_97">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="262.24125" transform="rotate(-0 100.719 262.24125)">2.5</text>
+   </g>
+   <g id="text_98">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="262.24125" transform="rotate(-0 165.357 262.24125)">2.3</text>
+   </g>
+   <g id="text_99">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="262.24125" transform="rotate(-0 229.995 262.24125)">2.2</text>
+   </g>
+   <g id="text_100">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="262.24125" transform="rotate(-0 294.633 262.24125)">2.4</text>
+   </g>
+   <g id="text_101">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="262.24125" transform="rotate(-0 359.271 262.24125)">2.5</text>
+   </g>
+   <g id="text_102">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="262.24125" transform="rotate(-0 423.909 262.24125)">2.6</text>
+   </g>
+   <g id="text_103">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="262.24125" transform="rotate(-0 488.547 262.24125)">2.0</text>
+   </g>
+   <g id="text_104">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="262.24125" transform="rotate(-0 553.185 262.24125)">2.1</text>
+   </g>
+   <g id="text_105">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="284.38125" transform="rotate(-0 100.719 284.38125)">1.4</text>
+   </g>
+   <g id="text_106">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="284.38125" transform="rotate(-0 165.357 284.38125)">1.4</text>
+   </g>
+   <g id="text_107">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="284.38125" transform="rotate(-0 229.995 284.38125)">1.7</text>
+   </g>
+   <g id="text_108">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="284.38125" transform="rotate(-0 294.633 284.38125)">1.8</text>
+   </g>
+   <g id="text_109">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="284.38125" transform="rotate(-0 359.271 284.38125)">1.7</text>
+   </g>
+   <g id="text_110">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="284.38125" transform="rotate(-0 423.909 284.38125)">1.6</text>
+   </g>
+   <g id="text_111">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="284.38125" transform="rotate(-0 488.547 284.38125)">1.0</text>
+   </g>
+   <g id="text_112">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="284.38125" transform="rotate(-0 553.185 284.38125)">0.86</text>
+   </g>
+   <g id="text_113">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="100.719" y="306.52125" transform="rotate(-0 100.719 306.52125)">0.74</text>
+   </g>
+   <g id="text_114">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="306.52125" transform="rotate(-0 165.357 306.52125)">1.5</text>
+   </g>
+   <g id="text_115">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="306.52125" transform="rotate(-0 229.995 306.52125)">1.7</text>
+   </g>
+   <g id="text_116">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="306.52125" transform="rotate(-0 294.633 306.52125)">1.7</text>
+   </g>
+   <g id="text_117">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="306.52125" transform="rotate(-0 359.271 306.52125)">1.5</text>
+   </g>
+   <g id="text_118">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="306.52125" transform="rotate(-0 423.909 306.52125)">1.1</text>
+   </g>
+   <g id="text_119">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="306.52125" transform="rotate(-0 488.547 306.52125)">0.68</text>
+   </g>
+   <g id="text_120">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="306.52125" transform="rotate(-0 553.185 306.52125)">0.59</text>
+   </g>
+   <g id="text_121">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="328.66125" transform="rotate(-0 100.719 328.66125)">0.86</text>
+   </g>
+   <g id="text_122">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="328.66125" transform="rotate(-0 165.357 328.66125)">1.3</text>
+   </g>
+   <g id="text_123">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="328.66125" transform="rotate(-0 229.995 328.66125)">1.2</text>
+   </g>
+   <g id="text_124">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="328.66125" transform="rotate(-0 294.633 328.66125)">1.1</text>
+   </g>
+   <g id="text_125">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="328.66125" transform="rotate(-0 359.271 328.66125)">1.1</text>
+   </g>
+   <g id="text_126">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="328.66125" transform="rotate(-0 423.909 328.66125)">0.95</text>
+   </g>
+   <g id="text_127">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="328.66125" transform="rotate(-0 488.547 328.66125)">0.62</text>
+   </g>
+   <g id="text_128">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="328.66125" transform="rotate(-0 553.185 328.66125)">0.53</text>
+   </g>
+   <g id="text_129">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="350.80125" transform="rotate(-0 100.719 350.80125)">1.2</text>
+   </g>
+   <g id="text_130">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="350.80125" transform="rotate(-0 165.357 350.80125)">0.92</text>
+   </g>
+   <g id="text_131">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="350.80125" transform="rotate(-0 229.995 350.80125)">0.84</text>
+   </g>
+   <g id="text_132">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="294.633" y="350.80125" transform="rotate(-0 294.633 350.80125)">0.66</text>
+   </g>
+   <g id="text_133">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="359.271" y="350.80125" transform="rotate(-0 359.271 350.80125)">0.67</text>
+   </g>
+   <g id="text_134">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="423.909" y="350.80125" transform="rotate(-0 423.909 350.80125)">0.70</text>
+   </g>
+   <g id="text_135">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="350.80125" transform="rotate(-0 488.547 350.80125)">0.59</text>
+   </g>
+   <g id="text_136">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="350.80125" transform="rotate(-0 553.185 350.80125)">0.67</text>
+   </g>
+   <g id="text_137">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="372.94125" transform="rotate(-0 100.719 372.94125)">0.65</text>
+   </g>
+   <g id="text_138">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="372.94125" transform="rotate(-0 165.357 372.94125)">0.72</text>
+   </g>
+   <g id="text_139">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="372.94125" transform="rotate(-0 229.995 372.94125)">0.89</text>
+   </g>
+   <g id="text_140">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="372.94125" transform="rotate(-0 294.633 372.94125)">0.75</text>
+   </g>
+   <g id="text_141">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="372.94125" transform="rotate(-0 359.271 372.94125)">0.64</text>
+   </g>
+   <g id="text_142">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="372.94125" transform="rotate(-0 423.909 372.94125)">0.56</text>
+   </g>
+   <g id="text_143">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="372.94125" transform="rotate(-0 488.547 372.94125)">0.52</text>
+   </g>
+   <g id="text_144">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="372.94125" transform="rotate(-0 553.185 372.94125)">0.56</text>
+   </g>
+   <g id="text_145">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="395.08125" transform="rotate(-0 100.719 395.08125)">0.83</text>
+   </g>
+   <g id="text_146">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="395.08125" transform="rotate(-0 165.357 395.08125)">0.84</text>
+   </g>
+   <g id="text_147">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="395.08125" transform="rotate(-0 229.995 395.08125)">0.87</text>
+   </g>
+   <g id="text_148">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="395.08125" transform="rotate(-0 294.633 395.08125)">0.71</text>
+   </g>
+   <g id="text_149">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="395.08125" transform="rotate(-0 359.271 395.08125)">0.58</text>
+   </g>
+   <g id="text_150">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="423.909" y="395.08125" transform="rotate(-0 423.909 395.08125)">0.50</text>
+   </g>
+   <g id="text_151">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="395.08125" transform="rotate(-0 488.547 395.08125)">0.39</text>
+   </g>
+   <g id="text_152">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="395.08125" transform="rotate(-0 553.185 395.08125)">0.34</text>
+   </g>
+   <g id="text_153">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="417.22125" transform="rotate(-0 100.719 417.22125)">0.83</text>
+   </g>
+   <g id="text_154">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="417.22125" transform="rotate(-0 165.357 417.22125)">0.89</text>
+   </g>
+   <g id="text_155">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="417.22125" transform="rotate(-0 229.995 417.22125)">0.58</text>
+   </g>
+   <g id="text_156">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="294.633" y="417.22125" transform="rotate(-0 294.633 417.22125)">0.50</text>
+   </g>
+   <g id="text_157">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="359.271" y="417.22125" transform="rotate(-0 359.271 417.22125)">0.44</text>
+   </g>
+   <g id="text_158">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="423.909" y="417.22125" transform="rotate(-0 423.909 417.22125)">0.35</text>
+   </g>
+   <g id="text_159">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="417.22125" transform="rotate(-0 488.547 417.22125)">0.23</text>
+   </g>
+   <g id="text_160">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="417.22125" transform="rotate(-0 553.185 417.22125)">0.21</text>
+   </g>
+   <g id="text_161">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="439.36125" transform="rotate(-0 100.719 439.36125)">0.78</text>
+   </g>
+   <g id="text_162">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="439.36125" transform="rotate(-0 165.357 439.36125)">0.77</text>
+   </g>
+   <g id="text_163">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="439.36125" transform="rotate(-0 229.995 439.36125)">0.62</text>
+   </g>
+   <g id="text_164">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="294.633" y="439.36125" transform="rotate(-0 294.633 439.36125)">0.44</text>
+   </g>
+   <g id="text_165">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="359.271" y="439.36125" transform="rotate(-0 359.271 439.36125)">0.43</text>
+   </g>
+   <g id="text_166">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="423.909" y="439.36125" transform="rotate(-0 423.909 439.36125)">0.34</text>
+   </g>
+   <g id="text_167">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="439.36125" transform="rotate(-0 488.547 439.36125)">0.25</text>
+   </g>
+   <g id="text_168">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="439.36125" transform="rotate(-0 553.185 439.36125)">0.22</text>
+   </g>
+   <g id="text_169">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="461.50125" transform="rotate(-0 100.719 461.50125)">0.56</text>
+   </g>
+   <g id="text_170">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="461.50125" transform="rotate(-0 165.357 461.50125)">0.60</text>
+   </g>
+   <g id="text_171">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="461.50125" transform="rotate(-0 229.995 461.50125)">0.44</text>
+   </g>
+   <g id="text_172">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="461.50125" transform="rotate(-0 294.633 461.50125)">0.37</text>
+   </g>
+   <g id="text_173">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="461.50125" transform="rotate(-0 359.271 461.50125)">0.36</text>
+   </g>
+   <g id="text_174">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="423.909" y="461.50125" transform="rotate(-0 423.909 461.50125)">0.29</text>
+   </g>
+   <g id="text_175">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="461.50125" transform="rotate(-0 488.547 461.50125)">0.19</text>
+   </g>
+   <g id="text_176">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="461.50125" transform="rotate(-0 553.185 461.50125)">0.17</text>
+   </g>
+   <g id="text_177">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="483.64125" transform="rotate(-0 100.719 483.64125)">1.2</text>
+   </g>
+   <g id="text_178">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="165.357" y="483.64125" transform="rotate(-0 165.357 483.64125)">0.65</text>
+   </g>
+   <g id="text_179">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="229.995" y="483.64125" transform="rotate(-0 229.995 483.64125)">0.43</text>
+   </g>
+   <g id="text_180">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="294.633" y="483.64125" transform="rotate(-0 294.633 483.64125)">0.22</text>
+   </g>
+   <g id="text_181">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="359.271" y="483.64125" transform="rotate(-0 359.271 483.64125)">0.21</text>
+   </g>
+   <g id="text_182">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="423.909" y="483.64125" transform="rotate(-0 423.909 483.64125)">0.14</text>
+   </g>
+   <g id="text_183">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="483.64125" transform="rotate(-0 488.547 483.64125)">0.09</text>
+   </g>
+   <g id="text_184">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="483.64125" transform="rotate(-0 553.185 483.64125)">0.08</text>
+   </g>
+   <g id="text_185">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="505.78125" transform="rotate(-0 100.719 505.78125)">0.43</text>
+   </g>
+   <g id="text_186">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="505.78125" transform="rotate(-0 165.357 505.78125)">0.45</text>
+   </g>
+   <g id="text_187">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="505.78125" transform="rotate(-0 229.995 505.78125)">0.42</text>
+   </g>
+   <g id="text_188">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="505.78125" transform="rotate(-0 294.633 505.78125)">0.40</text>
+   </g>
+   <g id="text_189">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="505.78125" transform="rotate(-0 359.271 505.78125)">0.39</text>
+   </g>
+   <g id="text_190">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="505.78125" transform="rotate(-0 423.909 505.78125)">0.40</text>
+   </g>
+   <g id="text_191">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="505.78125" transform="rotate(-0 488.547 505.78125)">0.24</text>
+   </g>
+   <g id="text_192">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="505.78125" transform="rotate(-0 553.185 505.78125)">0.20</text>
+   </g>
+   <g id="text_193">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="100.719" y="527.92125" transform="rotate(-0 100.719 527.92125)">0.25</text>
+   </g>
+   <g id="text_194">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="527.92125" transform="rotate(-0 165.357 527.92125)">0.31</text>
+   </g>
+   <g id="text_195">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="527.92125" transform="rotate(-0 229.995 527.92125)">0.41</text>
+   </g>
+   <g id="text_196">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="527.92125" transform="rotate(-0 294.633 527.92125)">0.45</text>
+   </g>
+   <g id="text_197">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="527.92125" transform="rotate(-0 359.271 527.92125)">0.33</text>
+   </g>
+   <g id="text_198">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="527.92125" transform="rotate(-0 423.909 527.92125)">0.34</text>
+   </g>
+   <g id="text_199">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="527.92125" transform="rotate(-0 488.547 527.92125)">0.32</text>
+   </g>
+   <g id="text_200">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="527.92125" transform="rotate(-0 553.185 527.92125)">0.31</text>
+   </g>
+   <g id="text_201">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="100.719" y="550.06125" transform="rotate(-0 100.719 550.06125)">0.08</text>
+   </g>
+   <g id="text_202">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="550.06125" transform="rotate(-0 165.357 550.06125)">0.15</text>
+   </g>
+   <g id="text_203">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="550.06125" transform="rotate(-0 229.995 550.06125)">0.19</text>
+   </g>
+   <g id="text_204">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="294.633" y="550.06125" transform="rotate(-0 294.633 550.06125)">0.15</text>
+   </g>
+   <g id="text_205">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="359.271" y="550.06125" transform="rotate(-0 359.271 550.06125)">0.16</text>
+   </g>
+   <g id="text_206">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="423.909" y="550.06125" transform="rotate(-0 423.909 550.06125)">0.20</text>
+   </g>
+   <g id="text_207">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="488.547" y="550.06125" transform="rotate(-0 488.547 550.06125)">0.21</text>
+   </g>
+   <g id="text_208">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="550.06125" transform="rotate(-0 553.185 550.06125)">0.22</text>
+   </g>
+   <g id="text_209">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="572.20125" transform="rotate(-0 100.719 572.20125)">0.26</text>
+   </g>
+   <g id="text_210">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="165.357" y="572.20125" transform="rotate(-0 165.357 572.20125)">0.19</text>
+   </g>
+   <g id="text_211">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="229.995" y="572.20125" transform="rotate(-0 229.995 572.20125)">0.20</text>
+   </g>
+   <g id="text_212">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="294.633" y="572.20125" transform="rotate(-0 294.633 572.20125)">0.13</text>
+   </g>
+   <g id="text_213">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="359.271" y="572.20125" transform="rotate(-0 359.271 572.20125)">0.13</text>
+   </g>
+   <g id="text_214">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="423.909" y="572.20125" transform="rotate(-0 423.909 572.20125)">0.12</text>
+   </g>
+   <g id="text_215">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="572.20125" transform="rotate(-0 488.547 572.20125)">0.11</text>
+   </g>
+   <g id="text_216">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="553.185" y="572.20125" transform="rotate(-0 553.185 572.20125)">0.16</text>
+   </g>
+   <g id="text_217">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #ffffff" x="100.719" y="594.34125" transform="rotate(-0 100.719 594.34125)">0.52</text>
+   </g>
+   <g id="text_218">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="165.357" y="594.34125" transform="rotate(-0 165.357 594.34125)">0.19</text>
+   </g>
+   <g id="text_219">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="229.995" y="594.34125" transform="rotate(-0 229.995 594.34125)">0.15</text>
+   </g>
+   <g id="text_220">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="294.633" y="594.34125" transform="rotate(-0 294.633 594.34125)">0.10</text>
+   </g>
+   <g id="text_221">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="359.271" y="594.34125" transform="rotate(-0 359.271 594.34125)">0.09</text>
+   </g>
+   <g id="text_222">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="423.909" y="594.34125" transform="rotate(-0 423.909 594.34125)">0.07</text>
+   </g>
+   <g id="text_223">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="488.547" y="594.34125" transform="rotate(-0 488.547 594.34125)">0.05</text>
+   </g>
+   <g id="text_224">
+    <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="553.185" y="594.34125" transform="rotate(-0 553.185 594.34125)">0.06</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 596.448 528.48 
+L 615.6 528.48 
+L 615.6 145.44 
+L 596.448 145.44 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_25">
+     <g id="line2d_9">
+      <defs>
+       <path id="md74c466df6" d="M 0 0 
+L 3.5 0 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#md74c466df6" x="615.6" y="528.48" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_225">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="622.6" y="532.764" transform="rotate(-0 622.6 532.764)">0.0</text>
+     </g>
+    </g>
+    <g id="ytick_26">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#md74c466df6" x="615.6" y="451.872" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_226">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="622.6" y="456.156" transform="rotate(-0 622.6 456.156)">0.2</text>
+     </g>
+    </g>
+    <g id="ytick_27">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#md74c466df6" x="615.6" y="375.264" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_227">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="622.6" y="379.548" transform="rotate(-0 622.6 379.548)">0.4</text>
+     </g>
+    </g>
+    <g id="ytick_28">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#md74c466df6" x="615.6" y="298.656" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_228">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="622.6" y="302.94" transform="rotate(-0 622.6 302.94)">0.6</text>
+     </g>
+    </g>
+    <g id="ytick_29">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#md74c466df6" x="615.6" y="222.048" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_229">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="622.6" y="226.332" transform="rotate(-0 622.6 226.332)">0.8</text>
+     </g>
+    </g>
+    <g id="ytick_30">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#md74c466df6" x="615.6" y="145.44" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_230">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="622.6" y="149.724" transform="rotate(-0 622.6 149.724)">1.0</text>
+     </g>
+    </g>
+    <g id="text_231">
+     <text style="font-size: 8.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="647.200594" y="336.96" transform="rotate(-90 647.200594 336.96)">share relative to the numeral's own peak decade</text>
+    </g>
+   </g>
+   <image xlink:href="data:image/png;base64,
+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" id="image8dac5e9e11" transform="scale(1 -1) translate(0 -383.04)" x="596.52" y="-145.44" width="19.08" height="383.04"/>
+   <g id="LineCollection_1"/>
+  </g>
+  <g id="text_232">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0b0b0b" x="8.208" y="22.395" transform="rotate(-0 8.208 22.395)">Which chords pop music uses, decade by decade</text>
+  </g>
+  <g id="text_233">
+   <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="8.208" y="51.164" transform="rotate(-0 8.208 51.164)">The 24 most common Roman numerals; cell text = % of all chord changes. Shade is relative to each row's peak.</text>
+  </g>
+  <g id="text_234">
+   <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #898781" x="8.208" y="638.6265" transform="rotate(-0 8.208 638.6265)">Minor-key songs numbered from the relative major (i becomes vi); 7ths and other chord detail dropped.  Data: Chordonomicon (CC BY-NC 4.0), Billboard Hot 100, McGill Billboard. </text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p694b721576">
+   <rect x="68.4" y="71.28" width="517.104" height="531.36"/>
+  </clipPath>
+ </defs>
+</svg>
