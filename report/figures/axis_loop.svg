@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="648pt" height="388.8pt" viewBox="0 0 648 388.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-27T16:42:13.474844</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 388.8 
+L 648 388.8 
+L 648 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 51.84 338.256 
+L 628.56 338.256 
+L 628.56 54.432 
+L 51.84 54.432 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m534a0df036" d="M 0 0 
+L 0 3.5 
+" style="stroke: #52514e; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m534a0df036" x="99.383966" y="338.256" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="99.383966" y="353.824" transform="rotate(-0 99.383966 353.824)">1950s</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m534a0df036" x="168.188547" y="338.256" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="168.188547" y="353.824" transform="rotate(-0 168.188547 353.824)">1960s</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m534a0df036" x="236.993128" y="338.256" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="236.993128" y="353.824" transform="rotate(-0 236.993128 353.824)">1970s</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m534a0df036" x="305.797709" y="338.256" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="305.797709" y="353.824" transform="rotate(-0 305.797709 353.824)">1980s</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#m534a0df036" x="374.602291" y="338.256" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="374.602291" y="353.824" transform="rotate(-0 374.602291 353.824)">1990s</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m534a0df036" x="443.406872" y="338.256" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="443.406872" y="353.824" transform="rotate(-0 443.406872 353.824)">2000s</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#m534a0df036" x="512.211453" y="338.256" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="512.211453" y="353.824" transform="rotate(-0 512.211453 353.824)">2010s</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m534a0df036" x="581.016034" y="338.256" style="fill: #52514e; stroke: #52514e; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="581.016034" y="353.824" transform="rotate(-0 581.016034 353.824)">2020–22</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_9">
+      <path d="M 51.84 338.256 
+L 628.56 338.256 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #e9e8e2; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="44.84" y="342.54" transform="rotate(-0 44.84 342.54)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_10">
+      <path d="M 51.84 276.317085 
+L 628.56 276.317085 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #e9e8e2; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="44.84" y="280.601085" transform="rotate(-0 44.84 280.601085)">2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_11">
+      <path d="M 51.84 214.37817 
+L 628.56 214.37817 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #e9e8e2; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="44.84" y="218.66217" transform="rotate(-0 44.84 218.66217)">4</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_12">
+      <path d="M 51.84 152.439254 
+L 628.56 152.439254 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #e9e8e2; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="44.84" y="156.723254" transform="rotate(-0 44.84 156.723254)">6</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 51.84 90.500339 
+L 628.56 90.500339 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #e9e8e2; stroke-width: 0.7; stroke-linecap: round"/>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: end; fill: #52514e" x="44.84" y="94.784339" transform="rotate(-0 44.84 94.784339)">8</text>
+     </g>
+    </g>
+    <g id="text_14">
+     <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #52514e" x="33.813063" y="196.344" transform="rotate(-90 33.813063 196.344)">% of songs whose main loop is I–V–vi–IV</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 78.054545 338.256 
+L 120.713386 338.256 
+L 120.713386 335.995456 
+L 78.054545 335.995456 
+z
+" clip-path="url(#p8609859189)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 146.859127 338.256 
+L 189.517967 338.256 
+L 189.517967 329.026691 
+L 146.859127 329.026691 
+z
+" clip-path="url(#p8609859189)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 215.663708 338.256 
+L 258.322548 338.256 
+L 258.322548 309.232804 
+L 215.663708 309.232804 
+z
+" clip-path="url(#p8609859189)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 284.468289 338.256 
+L 327.12713 338.256 
+L 327.12713 282.269033 
+L 284.468289 282.269033 
+z
+" clip-path="url(#p8609859189)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 353.27287 338.256 
+L 395.931711 338.256 
+L 395.931711 249.665522 
+L 353.27287 249.665522 
+z
+" clip-path="url(#p8609859189)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 422.077452 338.256 
+L 464.736292 338.256 
+L 464.736292 169.659461 
+L 422.077452 169.659461 
+z
+" clip-path="url(#p8609859189)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 490.882033 338.256 
+L 533.540873 338.256 
+L 533.540873 87.567428 
+L 490.882033 87.567428 
+z
+" clip-path="url(#p8609859189)" style="fill: #2a78d6"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 559.686614 338.256 
+L 602.345455 338.256 
+L 602.345455 76.027631 
+L 559.686614 76.027631 
+z
+" clip-path="url(#p8609859189)" style="fill: #2a78d6"/>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 99.383966 338.256 
+L 99.383966 331.560043 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #52514e"/>
+    <path d="M 168.188547 332.63337 
+L 168.188547 325.420013 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #52514e"/>
+    <path d="M 236.993128 314.153125 
+L 236.993128 304.312482 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #52514e"/>
+    <path d="M 305.797709 288.968011 
+L 305.797709 275.570054 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #52514e"/>
+    <path d="M 374.602291 256.061813 
+L 374.602291 243.269232 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #52514e"/>
+    <path d="M 443.406872 175.995909 
+L 443.406872 163.323014 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #52514e"/>
+    <path d="M 512.211453 93.378337 
+L 512.211453 81.756518 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #52514e"/>
+    <path d="M 581.016034 84.107833 
+L 581.016034 67.947429 
+" clip-path="url(#p8609859189)" style="fill: none; stroke: #52514e"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 51.84 338.256 
+L 628.56 338.256 
+" style="fill: none; stroke: #c3c2b7; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="99.383966" y="327.560043" transform="rotate(-0 99.383966 327.560043)">0.1%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="512.211453" y="77.756518" transform="rotate(-0 512.211453 77.756518)">8.1%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="581.016034" y="63.947429" transform="rotate(-0 581.016034 63.947429)">8.5%</text>
+   </g>
+  </g>
+  <g id="text_18">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0b0b0b" x="7.776" y="18.507" transform="rotate(-0 7.776 18.507)">The I–V–vi–IV loop went from almost absent to 1 song in 12</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 9.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="7.776" y="34.316" transform="rotate(-0 7.776 34.316)">Share of all songs whose most-used 4-chord loop is I–V–vi–IV in any rotation (including vi–IV–I–V and minor i–bVI–bIII–bVII)</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 7.5px; font-family: 'Inter', 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #898781" x="7.776" y="382.5369" transform="rotate(-0 7.776 382.5369)">Bars: decade share, 95% CI (artist-clustered).  Data: Chordonomicon (CC BY-NC 4.0), Billboard Hot 100, McGill Billboard. </text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8609859189">
+   <rect x="51.84" y="54.432" width="576.72" height="283.824"/>
+  </clipPath>
+ </defs>
+</svg>
