@@ -52,12 +52,12 @@ HEADLINE = "stm_w"
 # ---------------------------------------------------------------------------- data
 
 
-def charted(s: pd.DataFrame | None = None) -> pd.DataFrame:
+def charted(s: pd.DataFrame | None = None, y1: int = Y1) -> pd.DataFrame:
     if s is None:
         s = pd.read_parquet(SONGS)
     h = s[s["on_hot100"].fillna(False).astype(bool)].copy()
     h["debut_year"] = h["hot100_first_date"].dt.year
-    h = h[h["debut_year"].between(Y0, Y1)]
+    h = h[h["debut_year"].between(Y0, y1)]
     # one tab per chart entry (the longest)
     h = h.sort_values("n_changes", ascending=False).drop_duplicates("hot100_key")
     h["log_weeks"] = np.log(h["hot100_weeks"].astype(float))
