@@ -1,4 +1,4 @@
-"""P20: data files for the static song explorer (``app/``).
+"""P20: data files for the song explorer page (``report/explorer.qmd``).
 
 Derived values only (licensing, CLAUDE.md): per song the title and artist name, release year,
 genre group, estimated key, the main 4-chord loop, the five most-used chords (as % of chord
@@ -8,7 +8,7 @@ Hot 100 yes/no flag. No full chord progressions, no chart positions.
 Era percentile: the song's rank among all in-window songs (titled or not) released within
 ±2 years (mid-rank for ties), 0–100.
 
-Outputs (``app/data/``):
+Outputs (``report/explorer-data/``):
 - ``songs.csv``   one row per titled song in 1955–2022
 - ``era.csv``     5/25/50/75/95th percentiles of each measure per release year (±2 y window)
 - ``artists.csv`` per artist: songs, years, mean of each measure and mean song percentile
@@ -26,7 +26,7 @@ import pandas as pd
 
 SONGS = Path("data/processed/songs.parquet")
 ROMAN = Path("data/interim/chordonomicon_roman.parquet")
-OUT = Path("app/data")
+OUT = Path("report/explorer-data")
 Y0, Y1 = 1955, 2022
 HALF = 2
 MEASURES = ["stm_w", "distinct_w", "loop_coverage", "nondiatonic_share", "extended_share",

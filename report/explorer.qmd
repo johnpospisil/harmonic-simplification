@@ -1,5 +1,7 @@
 ---
-title: "Song explorer"
+title: "Find your song"
+page-layout: full
+toc: false
 subtitle: "Search a song or an artist and see how its harmony compares with its era"
 ---
 
@@ -25,12 +27,12 @@ parseRow = d => {
   for (const k of Object.keys(d)) if (numeric.has(k)) d[k] = d[k] === "" ? NaN : +d[k];
   return d;
 }
-songs = d3.csvParse(await FileAttachment("data/songs.csv").text(), parseRow)
-artists = d3.csvParse(await FileAttachment("data/artists.csv").text(), d => {
+songs = d3.csvParse(await FileAttachment("explorer-data/songs.csv").text(), parseRow)
+artists = d3.csvParse(await FileAttachment("explorer-data/artists.csv").text(), d => {
   for (const k of Object.keys(d)) if (k !== "artist" && k !== "genre") d[k] = +d[k];
   return d;
 })
-era = d3.csvParse(await FileAttachment("data/era.csv").text(), d3.autoType)
+era = d3.csvParse(await FileAttachment("explorer-data/era.csv").text(), d3.autoType)
 eraBy = d3.index(era, d => d.measure, d => d.year)
 songsByArtist = d3.group(songs, d => d.artist_id)
 ```

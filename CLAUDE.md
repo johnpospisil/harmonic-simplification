@@ -42,6 +42,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 - **P18 robustness (2026-11-27):** claims A (stm_w 1975→2022), B (within-genre share 1970s→2020s), C (P17 success); survive = same sign, CI excludes 0, within ±50% of baseline (else stronger/weaker/fails). Verse/chorus measures cached in `data/interim/measures_sections.parquet` (songs with ≥8 changes in the section).
 - **P19 figures (2026-11-27):** final figures live in `report/figures/` (PNG 200 dpi + SVG) with tidy CSVs in `report/data/` for P21's interactive Observable versions; hero = stm_w raw_ols + pop/rock/country/r&b/alternative, y-axis not inverted; vocabulary heatmap uses relative-major numbering, row-normalised shade.
 - **P20 explorer (2026-11-27):** shows main loop + top 5 chords + measures with era percentiles (release year ±2, mid-rank, against all in-window songs), never the full progression or chart positions; artist ids are compact integers (no Spotify IDs); `app/data/*.csv` built by `make app`, gitignored; hosting decided in P22 (repo private).
+- **P21 article (2026-11-27):** one Quarto site in `report/`: `index.qmd` (article) + `explorer.qmd` ("Find your song", moved from `app/`, data in gitignored `report/explorer-data/` built by `make explorer`). Interactive: hero, axis loop, minor key (from `report/data/*.csv`); others static PNGs.
 - **Analysis window:** trend analysis covers **1955–2023**. Earlier songs stay in the data but are excluded from trends.
 
 ## Data size estimates
@@ -85,7 +86,7 @@ Spec: [18-harmonic-simplification.md](18-harmonic-simplification.md). Working ti
 ### Phase 4: Figures, explorer and write-up
 - [x] ✅ DONE! **P19: Viz theme + final figures.** _Done 2026-11-27: shared theme (validated palette, direct labels) + 8 figures (spec's six + verse/chorus sameness + success by era) as PNG/SVG in report/figures, plotted values as CSVs in report/data._ `src/hs/viz/theme.py`, `figures.py`: the six charts in spec §6, publication quality, colour-blind-safe.
 - [x] ✅ DONE! **P20: Song explorer.** _Done 2026-11-27: static Quarto+OJS explorer (app/, `make app`): 106k songs / 11k artists searchable; main loop, top chords and 6 measures vs era (±2 y percentiles); browser-tested; data regenerated, not committed._ `app/`: search a song or artist, show its progression in Roman numerals and how its measures compare with its era. Uses derived data only.
-- [ ] **P21: Article.** `report/index.qmd`: visual-essay write-up with figures, methods, limitations, "what we won't claim".
+- [x] ✅ DONE! **P21: Article.** _Done 2026-11-27: ~2,700-word visual essay (report/index.qmd) with 3 interactive Observable charts + 5 static figures, "what we won't claim", collapsible methods; explorer merged in as report/explorer.qmd (one site); browser-tested._ `report/index.qmd`: visual-essay write-up with figures, methods, limitations, "what we won't claim".
 - [ ] **P22: Review + publish.** `make all` reproduces everything from scratch; README and DATA.md final; derived-measures release; theorist-review packet; distribution post drafts (spec §9).
 
 ### Stretch (optional)

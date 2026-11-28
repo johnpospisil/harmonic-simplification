@@ -26,7 +26,5 @@ report/.quarto/
 # Secrets
 .env
 
-# Song explorer (built by make app; derived data regenerated, not committed)
-app/_site/
-app/.quarto/
-app/data/*.csv
+# Song explorer data (built by make explorer; derived, regenerated, not committed)
+report/explorer-data/

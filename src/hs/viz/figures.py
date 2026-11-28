@@ -261,6 +261,13 @@ def minor_key() -> Path:
            "Share of songs whose estimated key is minor (3-year rolling), with a by-ear study "
            "of year-end hits for comparison")  # fmt: skip
     footer(fig, "Key estimated from chords (92.9% major/minor agreement with McGill experts).")
+    from hs.viz import theme
+
+    svs_out = svs.assign(year_mid=mids)[["block", "year_mid", "svs_minor_pct",
+                                         "ours_top40_minor_pct", "top40_matched"]]  # fmt: skip
+    theme.DATA.mkdir(parents=True, exist_ok=True)
+    svs_out.assign(ours_half_ci=half.round(2)).to_csv(theme.DATA / "minor_key_svs.csv",
+                                                      index=False)  # fmt: skip
     data = roll.reset_index().rename(columns={"minor": "all_songs_pct",
                                               "minor_hot100": "hot100_pct"})  # fmt: skip
     return save(fig, "minor_key", data)

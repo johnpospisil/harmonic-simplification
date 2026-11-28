@@ -1,6 +1,358 @@
 ---
 title: "Four Chords and the Truth"
-subtitle: "Seventy years of harmony in popular music"
+subtitle: "Seventy years of harmony in popular music, from 400,000 chord charts"
+date: 2026-11-27
+toc: true
+toc-depth: 2
 ---
 
-Draft placeholder. The article is written in P21.
+```{ojs}
+//| echo: false
+C = ({ink: "#0b0b0b", ink2: "#52514e", s1: "#2a78d6", s2: "#eb6834", s3: "#1baf7a",
+      s4: "#eda100", s5: "#e87ba4", band: "#cce3fd"})
+```
+
+Every few years someone mashes together a dozen hit songs over the same four chords, and the
+internet agrees: pop music has got simpler. Musicians push back. A simple progression can carry
+a great song, and the "four chords" songs were never the whole of pop.
+
+We wanted to know what the chords themselves say. So we analysed **410,908 songs released
+between 1955 and 2022**, using chord charts that guitarists post online, collected in the
+Chordonomicon dataset. We turned every chart into Roman numerals (I, IV, V, vi…), so that songs
+in different keys can be compared. Then we asked how predictable each song's harmony is, how
+many different chords it uses, and how much of it is one repeating loop.
+
+The short answer: **yes, popular harmony has become more predictable, but only since the
+mid-1970s, and not for the reasons people usually give.** The change happened inside genres
+rather than through a shift between them. It was driven mostly by new artists. It sped up
+sharply in the 2010s, as one loop spread and verses and choruses began to share the same
+chords.
+
+*Simpler is not worse.* Everything here describes harmony, not quality. A three-chord song can
+be a masterpiece and a twelve-chord song can be dull. And harmony is only one part of a song:
+melody, rhythm, sound and words matter at least as much.
+
+## How surprising is the next chord?
+
+Our headline measure is **chord surprise**. Imagine listening to a song and guessing each next
+chord from what you've heard so far in that song. Chord surprise is how wrong you'd be on
+average, in *bits per chord*: low means the song keeps returning to patterns it has already
+used, high means it keeps going somewhere new. It is the same idea that music psychologists use
+to model listeners' expectations. Unlike a simple chord count, it captures *order*: I–IV–V
+repeated eight times is very predictable, even though it uses three chords.
+
+```{ojs}
+//| echo: false
+hero = FileAttachment("data/hero.csv").csv({typed: true})
+// end labels nudged apart so neighbouring lines' labels don't overlap
+heroEnds = {
+  const last = Array.from(d3.group(hero, d => d.series), ([series, v]) =>
+    ({series, year: d3.max(v, d => d.year), y: v.at(-1).est})).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < last.length; i++) last[i].y = Math.max(last[i].y, last[i - 1].y + 0.045);
+  return last;
+}
+heroColors = new Map([["all songs", C.ink], ["pop", C.s1], ["rock", C.s2], ["country", C.s3],
+  ["r&b/soul", C.s4], ["alternative", C.s5]])
+Plot.plot({
+  width: 860, height: 440, marginRight: 90, marginLeft: 50,
+  x: {label: null, tickFormat: d => String(d), domain: [1955, 2022]},
+  y: {label: "Chord surprise (bits per chord): lower = more predictable", grid: true},
+  color: {domain: [...heroColors.keys()], range: [...heroColors.values()]},
+  marks: [
+    Plot.areaY(hero.filter(d => d.series === "all songs"),
+      {x: "year", y1: "lo", y2: "hi", fill: C.ink, fillOpacity: 0.12}),
+    Plot.line(hero.filter(d => d.series !== "all songs"),
+      {x: "year", y: "est", z: "series", stroke: "series", strokeWidth: 1.8}),
+    Plot.line(hero.filter(d => d.series === "all songs"),
+      {x: "year", y: "est", stroke: C.ink, strokeWidth: 3.5}),
+    Plot.text(heroEnds, {x: "year", y: "y", text: "series", dx: 6, textAnchor: "start",
+      fill: C.ink2}),
+    Plot.tip(hero, Plot.pointer({x: "year", y: "est", z: "series",
+      title: d => `${d.series}, ${d.year}: ${d.est.toFixed(2)} bits`}))
+  ]
+})
+```
+
+<p class="figcap">Average chord surprise by release year: all songs (black, with 95% confidence
+band) and five genres. Lines are smoothed trends from a regression on release year. Genre lines
+start where the genre has enough songs. Hover for values.</p>
+
+- **Complexity rose into the early 1970s, then fell.** Chord surprise peaks in **1972 at 2.72
+  bits**. By 2022 it is **2.19**. The drop from 1975 to 2022 is 0.52 bits (95% CI ±0.04), about
+  **half a standard deviation** of the differences between songs.
+- **Every other measure agrees.** Songs use fewer distinct chords (−1.2 per 32-chord stretch),
+  spend more of their length on one loop (+11 points), and use fewer chords from outside the
+  key, fewer sevenths, and slightly more conventional moves.
+- **This is a shift, not a collapse.** Songs from any one era still differ enormously from each
+  other: the middle half of 1960s songs spans about 1.9 to 3.4 bits. The average moved by about
+  half a bit. Plenty of today's songs are harmonically adventurous, and plenty of 1970s songs
+  weren't.
+
+## It happened inside genres
+
+The usual explanation is the genre mix: rap, EDM and loop-based pop took over the charts, so the
+average song got simpler. Our data says that isn't it.
+
+![](figures/decomposition.png){fig-alt="Stacked bars of decade-to-decade change in chord surprise, split into within-genre change, genre-mix change and interaction. After 1970 almost all of the change is within genres; from the 1970s to 2020–22 the within-genre part is −0.36 of a −0.47 total."}
+
+We split each decade's change into two parts. One is the change *within* each genre. The other is
+the change in *which* genres songs come from. From the 1970s to the 2020s, **77% of the decline
+happened within genres**. The genre-mix part is 7%, and its confidence interval includes zero.
+
+- **The genres that changed most are the big ones.** On a common scale, Christian/worship music
+  (−0.89 SD), R&B/soul (−0.86) and pop (−0.83) fell most. Country (−0.45) and rock (−0.36)
+  fell less.
+- **Several genres show no detectable change:** metal, reggae, blues, punk and alternative.
+  Musicals and soundtracks became slightly *more* complex.
+- **Jazz, prog and gospel stay far above average but still decline.** They resist in level,
+  not in direction.
+
+Before 1970 the two parts cancel out. Genres became more harmonically adventurous in the 1960s,
+while the mix moved away from jazz and standards toward rock and folk. That is why the average
+barely moved before the 1970s peak.
+
+## New artists, and one big decade
+
+Did established songwriters simplify, or were they replaced by new songwriters who wrote
+differently? Mostly the second. **Within an artist's own career, chord surprise fell by only
+0.09 bits** from 1975 to 2022, against 0.52 overall. Splitting the 1970s→2020s change by artist
+turnover, **75% comes from artists who entered**, 22% from continuing artists, and 3% from those
+who left.
+
+The decline was also uneven over time. It ran at a modest 0.04–0.08 bits per decade from the
+1970s to the 2000s. **From the 2000s to the 2010s it fell 0.20 bits**, about 40% of the whole
+post-1970s decline. That is the one decade in which **continuing artists simplified almost as
+much as newcomers** (−0.085 vs −0.110). Something changed across the field, not just in who was
+writing. Loop-based production, streaming-era songwriting and worship music's turn to
+congregational loops all fit the timing. We haven't tested which, if any, is responsible.
+
+## What it sounds like: one loop, and sections that sound alike
+
+Two concrete changes sit underneath the numbers. The first is a single loop.
+
+```{ojs}
+//| echo: false
+axis = FileAttachment("data/axis_loop.csv").csv({typed: true})
+Plot.plot({
+  width: 860, height: 360, marginLeft: 50,
+  x: {label: null, tickFormat: d => d < 2020 ? `${d}s` : "2020–22", padding: 0.3},
+  y: {label: "% of songs whose main loop is I–V–vi–IV", grid: true, percent: true},
+  marks: [
+    Plot.barY(axis, {x: "decade", y: "share", fill: C.s1}),
+    Plot.ruleX(axis, {x: "decade", y1: d => Math.max(0, d.lo), y2: "hi", stroke: C.ink2}),
+    Plot.ruleY([0]),
+    Plot.tip(axis, Plot.pointerX({x: "decade", y: "share",
+      title: d => `${d.decade < 2020 ? d.decade + "s" : "2020–22"}: ${(d.share * 100).toFixed(1)}% of ${d.n.toLocaleString()} songs`}))
+  ]
+})
+```
+
+<p class="figcap">Share of songs whose most-used 4-chord loop is I–V–vi–IV in any rotation
+(including vi–IV–I–V and its minor-key form, i–bVI–bIII–bVII), with 95% confidence intervals.</p>
+
+- **I–V–vi–IV went from almost absent (0.1% of songs in the late 1950s) to 1 song in 12
+  (8.5%)** by 2020–22. It has been the most common main loop since the 2010s.
+- **More songs are built on a loop:** 45% of 1970s songs have a main loop covering at least half
+  their chord changes, against 60% in 2020–22. But this isn't songs shrinking to two chords.
+  Two-chord vamps *declined*, from about 29% of songs in the 1960s to 15%. The loops that took
+  over are four-chord loops, more and more often the same one.
+
+![](figures/vocabulary.png){fig-alt="Heatmap of the 24 most common Roman numerals by decade. vi rises from 6.9% to 15.9% of chord changes; iii from 1.8% to 4.8%; bVII peaks in the 1970s; secondary dominants such as V7/V and the chromatic bII fade."}
+
+The chord vocabulary shows the same shift. **The vi chord rose from 6.9% to 15.9% of all chord
+changes, and iii from 1.8% to 4.8%.** Both are in the key. Chords borrowed from outside it
+declined: the rock-era bVII peaked at 4% in the 1970s and is back to 1.5%, and colour chords such
+as V7/V and bII have all but disappeared. Pop hasn't run out of chords. It has concentrated on the
+ones in the I–V–vi–IV loop.
+
+The second change is structure. When we look at verses and choruses separately, the decline is
+smaller inside each section than across the whole song. The reason is that **verse and chorus
+increasingly use the same chords**:
+
+![](figures/verse_chorus.png){fig-alt="Bar chart: share of songs whose verse and chorus use exactly the same set of chords, by decade: 28% in the 1950s, 16% in the 1970s and 1980s, 33% in 2020–22."}
+
+In the 1970s and 1980s, 16% of songs used exactly the same chord set for verse and chorus. In
+2020–22 it is **33%**, often one loop under the whole song. Part of what made older songs less
+predictable was *contrast between sections*: a chorus that went somewhere the verse hadn't.
+
+Sevenths and other extended chords also declined. The whole drop comes from **fewer songs using
+any at all** (down 16 points from 56% of songs in 1975). Songs that still use them use them as
+much as before.
+
+## The minor turn
+
+Not everything moved toward "simple". Minor keys, often described as sadder or darker, rose
+steadily.
+
+```{ojs}
+//| echo: false
+minor = FileAttachment("data/minor_key.csv").csv({typed: true})
+svs = FileAttachment("data/minor_key_svs.csv").csv({typed: true})
+minorLong = minor.flatMap(d => [{year: d.year, series: "all songs", pct: d.all_songs_pct},
+  {year: d.year, series: "Hot 100 songs", pct: d.hot100_pct}])
+Plot.plot({
+  width: 860, height: 420, marginRight: 110, marginLeft: 50,
+  x: {label: null, tickFormat: d => String(d), domain: [1955, 2022]},
+  y: {label: "% of songs in a minor key", grid: true, domain: [0, 65]},
+  color: {domain: ["all songs", "Hot 100 songs"], range: [C.s1, C.s2]},
+  marks: [
+    Plot.line(minorLong, {x: "year", y: "pct", z: "series", stroke: "series", strokeWidth: 2.2}),
+    Plot.text(minorLong, Plot.selectLast({x: "year", y: "pct", z: "series", text: "series",
+      dx: 6, textAnchor: "start", fill: C.ink2})),
+    Plot.dot(svs, {x: "year_mid", y: "svs_minor_pct", symbol: "square", fill: C.ink, r: 5}),
+    Plot.ruleX(svs, {x: d => d.year_mid + 0.8, y1: d => d.ours_top40_minor_pct - d.ours_half_ci,
+      y2: d => d.ours_top40_minor_pct + d.ours_half_ci, stroke: C.ink2}),
+    Plot.dot(svs, {x: d => d.year_mid + 0.8, y: "ours_top40_minor_pct", fill: "white",
+      stroke: C.ink2, r: 4}),
+    Plot.tip(minorLong, Plot.pointer({x: "year", y: "pct", z: "series",
+      title: d => `${d.series}, ${d.year}: ${d.pct.toFixed(1)}% minor`})),
+    Plot.tip(svs, Plot.pointer({x: "year_mid", y: "svs_minor_pct",
+      title: d => `${d.block} year-end top 40\nby ear: ${d.svs_minor_pct}% minor\nour estimate: ${d.ours_top40_minor_pct.toFixed(0)}% (${d.top40_matched} songs matched)`}))
+  ]
+})
+```
+
+<p class="figcap">Share of songs in a minor key (3-year rolling). Black squares: Schellenberg &
+von Scheve (2012), who judged the year-end top-40 hits by ear. Open circles: our estimate for the
+same top-40 songs, with 95% intervals.</p>
+
+- **The minor-key share roughly tripled**, from 8% of songs in the late 1950s to 24% today.
+- **Among songs on the Billboard Hot 100 the shift was bigger**, from 2% to about 37% in the
+  2010s, peaking near 44% around 2017. Since the 1990s, charting songs have been more often minor
+  than songs overall.
+- **An independent check agrees, with one exception.** Schellenberg and von Scheve had trained
+  listeners judge the key of each year-end top-40 hit by ear. For 1965–1999 their figures fall
+  inside our intervals for the same songs. For 2005–09 they hear 57.5% minor where we estimate
+  37%. Part of the gap is the I–V–vi–IV loop itself: the same four chords can be heard as a major
+  key or as its relative minor, and listeners and chord labels can disagree.
+
+## Can user-written chord charts be trusted?
+
+Chord charts on the web are written by fans, not musicologists. We checked them two ways.
+
+![](figures/validation.png){fig-alt="Left: chord surprise trend 1958–1991 from expert McGill annotations and from user tabs, both rising to the mid-1970s then declining. Right: per-song differences between tabs and expert transcriptions; chord surprise, loops and out-of-key chords show no bias, while tabs show fewer sevenths, slightly fewer distinct chords and more conventional moves."}
+
+**Against experts.** The McGill Billboard corpus has expert transcriptions of 740 chart hits from
+1958–1991. For the 322 songs that are in both, the tabs are **unbiased on chord surprise**: the
+average difference is +0.02 bits (±0.09). They also agree on loops and out-of-key chords. Tabs do
+leave out colour: they show **40% fewer sevenths** than the experts heard, and slightly fewer
+distinct chords. That gap didn't change over 1958–1991, so it affects the levels but not the
+trends. Tabs also aren't shorthand: they match the experts' full transcriptions far better than a
+version with repeats collapsed. The experts show the **same rise to the mid-1970s and then
+decline**. The catch is that McGill stops in 1991, so no expert corpus covers the big 2000s→2010s
+step.
+
+**Against our own choices.** We re-ran the three main results 12 ways:
+
+- dropping songs whose release date might be a reissue
+- dropping songs whose key estimate is uncertain
+- using verse-only or chorus-only measures
+- adding very short songs back
+- dropping every possible cover version
+- using only Hot 100 songs, or weighting them by weeks on the chart
+- including the partial year 2023
+- changing the length control
+
+The three results are the decline, the within-genre share, and the chart-success link below.
+**32 of 36 combinations pass** our pre-set rule: same direction, confidence interval excluding
+zero, and within ±50% of the main estimate. Two of the four that fail are cases where the
+decline gets *bigger*. Among Hot 100 songs it is **2.4 times steeper**. The other two are the
+verse-only checks, explained above.
+
+## Do predictable songs do better?
+
+Among the **9,182 Hot 100 hits** in our data, compared with hits from the same year and genre,
+the more predictable ones lasted slightly longer on the chart. Each standard deviation lower
+chord surprise goes with about 5% more weeks, and with slightly higher peaks. The link holds
+when we compare an artist's own hits with each other, so it isn't simply that stars write
+simpler songs. There's no "sweet spot" at moderate complexity: the most predictable fifth of
+hits stands out, and the rest are flat.
+
+![](figures/success_era.png){fig-alt="Dot plot of the % change in weeks on the Hot 100 per standard deviation more chord surprise, by debut era. Near zero before 1990; about −6% in 1990–2004 and −16% in 2005–2022 across all hits; within artists −2% to −10%."}
+
+The link is **recent**. Before 1990, complex and simple hits lasted equally long. Since 2005,
+each standard deviation more chord surprise goes with about **16% fewer weeks** on the chart. The
+link is about 10% when we compare an artist's own songs. This is an association, not a cause.
+Repetitive songs may suit streaming-era playlists and repeat listening, and since 2012 the chart
+has counted on-demand streams. But we can't separate the harmony from everything else that comes with a
+song.
+
+## What we won't claim
+
+- **That music got worse.** Predictability is a description. Many of the most loved songs ever
+  written use three or four chords.
+- **That harmony explains popularity.** The chart link is small, recent and correlational.
+- **Anything about melody, rhythm, production or lyrics.** We measured chords only.
+- **That these are trends in recordings.** They are trends in fan-written chord charts. Experts
+  confirm the trends up to 1991. After that we rely on the tabs alone.
+- **That the corpus is all of popular music.** It contains songs that someone bothered to chart
+  for guitar. That favours guitar-friendly and popular music, and it covers recent decades much
+  more densely than early ones.
+- **Exact keys.** Keys are estimated from the chords: right 83% of the time for the tonic and
+  93% for major vs minor on the expert songs. One song in five carries an "uncertain" flag.
+
+Want to see where a particular song or artist sits? **[Find your song →](explorer.qmd)**
+
+::: {.callout-note collapse="true"}
+## Methods and data
+
+**Data.**
+
+- **Chordonomicon** (Kantarelis et al., 2024; CC BY-NC 4.0): about 680,000 user-submitted chord charts
+  with Spotify IDs. After filters:
+  - dropped: charts with fewer than 8 chord changes, and mislinked Spotify IDs
+  - same-artist duplicates collapsed
+  - 658,242 songs kept, of which 410,908 have a release year in 1955–2022
+- **Release dates** were checked against MusicBrainz, using the second-earliest distinct release
+  so that one misdated release can't set the year. They were also checked against each song's
+  first week on the Billboard Hot 100. Possible reissue dates are flagged.
+- **Titles and artist names** come from Spotify and MusicBrainz.
+- **Genres:** 19 groups built from Spotify's artist sub-genres.
+- **Matching:** 9,343 songs matched to the Hot 100 (about 99.8% precision on a hand-checked
+  sample). 322 matched to the McGill Billboard corpus (Burgoyne et al., 2011), all checked by
+  hand.
+
+**Chords and keys.**
+
+- One parser handles both chord grammars. Only 1 token in 52 million failed to parse.
+- Keys are estimated with a model trained on McGill's expert keys (5-fold cross-validated):
+  83.4% exact tonic, 92.9% major/minor agreement.
+- Chords become Roman numerals with diatonic, secondary-dominant, borrowed and chromatic
+  categories.
+
+**Measures** (per song):
+
+- Chord surprise: online surprisal under a short-term model of the song's own previous chords,
+  as in IDyOM, averaged over up to five 32-chord windows.
+- Distinct chords per window.
+- Share of chord changes covered by the song's most-used 4-chord loop.
+- Out-of-key share.
+- 7th/extended share.
+- Corpus surprisal: how unusual the song's chord moves are under a model trained on a balanced
+  sample of other songs.
+
+**Models.**
+
+- **Trends:** regression on a natural cubic spline of release year, with standard errors
+  clustered by artist. Genre-adjusted and within-artist versions are reported alongside.
+- **Genre decomposition:** shift-share, with a 200-replicate artist bootstrap.
+- **Artist decomposition:** Melitz–Polanec (continuing / entering / exiting artists).
+- **Chart success:** within debut-year and genre cohorts (and within artists), with
+  artist-clustered errors. The inverted-U check is Simonsohn's two-lines test.
+
+**Reproducibility.** Everything here is rebuilt from the raw sources with `make all`. The code,
+tests (250) and detailed write-ups for every step are in the project repository under
+`docs/models/`. Only derived per-song measures are published. The original chord charts are
+not redistributed.
+
+**Sources.**
+
+- Schellenberg, E. G., & von Scheve, C. (2012). Emotional cues in American popular music: Five
+  decades of the Top 40. *Psychology of Aesthetics, Creativity, and the Arts*, 6(3), 196–203.
+- Burgoyne, J. A., Wild, J., & Fujinaga, I. (2011). An expert ground-truth set for audio chord
+  recognition and music analysis. *ISMIR*.
+- Simonsohn, U. (2018). Two lines: A valid alternative to the invalid testing of U-shaped
+  relationships with quadratic regressions. *AMPPS*, 1(4), 538–555.
+- Melitz, M. J., & Polanec, S. (2015). Dynamic Olley–Pakes productivity decomposition with entry
+  and exit. *RAND Journal of Economics*, 46(2), 362–375.
+:::

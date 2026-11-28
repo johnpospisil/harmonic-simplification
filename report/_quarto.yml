@@ -1,11 +1,23 @@
 project:
   type: website
   output-dir: _site
+  resources:
+    - data/*.csv
+    - explorer-data/*.csv
+    - figures/*.png
+    - figures/*.svg
 
 website:
   title: "Four Chords and the Truth"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Article
+      - href: explorer.qmd
+        text: Find your song
 
 format:
   html:
     theme: cosmo
+    css: styles.css
     toc: true
