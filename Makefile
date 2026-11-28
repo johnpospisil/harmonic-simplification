@@ -24,6 +24,7 @@ models:          ## P13–P18
 	$(PY) -m hs.models.loops
 	$(PY) -m hs.models.mcgill_validation
 	$(PY) -m hs.models.success
+	$(PY) -m hs.models.robustness
 
 figures:         ## P19
 	$(PY) -m hs.viz.figures

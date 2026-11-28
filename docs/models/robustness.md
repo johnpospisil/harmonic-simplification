@@ -56,7 +56,7 @@ Two things explain it:
 
 1. **Length.** Online surprisal depends on how much of the song the model has seen. Verses got
    shorter, from a median of 33 chord changes in the 1970s–80s to 28 in 2020–22, while choruses
-   got longer (24 → 33). With a length control the verse-only decline is −0.30, 58% of the
+   got longer (29 in the 1970s → 33). With a length control the verse-only decline is −0.30, 58% of the
    headline, which would pass.
 2. **Verses and choruses have become harmonically alike.** The whole-song measure also counts
    repetition *across* sections: if the chorus reuses the verse's chords, the chorus is
@@ -76,8 +76,8 @@ Two things explain it:
 | 2020s | **33%** [32, 33] | 0.71 | 51,084 |
 
 So **part of the decline in predictability is a decline in contrast between sections**. In the
-2020s, one song in three uses the same chords for verse and chorus (typically one loop under
-the whole song), twice the 1970s share. That fits P15: loop-based songs and the I–V–vi–IV
+2020s, one song in three uses the same chords for verse and chorus (for example, one loop
+under the whole song), twice the 1970s share. That fits P15: loop-based songs and the I–V–vi–IV
 family rose over the same decades. A verse taken on its own changed less than the song as a
 whole.
 
@@ -99,8 +99,6 @@ use any?" and "how much, when it does":
 - **Out-of-key chords:** both parts fall. Fewer songs use any, and those that do use fewer.
 - **Extended chords:** the whole decline is **fewer songs using any 7ths**. Songs that still
   use them use them as much as in 1975.
-- **Mostly zero, mostly about whether:** for every share measure the mean decline is driven
-  mainly by songs dropping to zero.
 
 ## All seven measures under every check
 
@@ -120,14 +118,15 @@ The 1975→2022 change in SD units (each sample's own SD):
 | include 2023 | −0.54 | −0.51 | +0.43 | −0.48 | −0.29 | −0.24 | −0.13 |
 | length control | −0.57 | −0.58 | +0.50 | −0.51 | −0.31 | −0.23 | −0.14 |
 
-**No measure changes sign under any check.** The order of the measures by size of change is
-also stable.
+**No measure changes sign under any check.**
 
 ## Notes
 
 - **Low-confidence keys** matter most for conventionality (−0.13 → −0.08 SD), which depends on
-  the key through Roman numerals. The headline `stm_w` is key-free in practice (it predicts
-  chords from the same song's earlier chords), so it moves less.
+  the key through Roman numerals. A wrong key relabels every chord of a song consistently,
+  which leaves within-song surprisal unchanged, so the smaller `stm_w` decline without these
+  songs (−0.44 vs −0.52) is a sample change: low-confidence keys are more common in recent
+  years and in metal, electronic and rap (P06).
 - **Covers:** the P10 cover flag is broad (any title shared with an earlier song by another
   artist). Dropping every flagged song is the strictest possible cut, and nothing moves.
 - **2023:** including the partial year shrinks the 1975→2022 decline by 5%. That is the spline
