@@ -21,6 +21,8 @@ build:           ## P05–P11: parse, key, roman, measures, metadata, filters, j
 models:          ## P13–P18
 	$(PY) -m hs.models.trends
 	$(PY) -m hs.models.decomposition
+	$(PY) -m hs.models.loops
+	$(PY) -m hs.models.mcgill_validation
 	$(PY) -m hs.models.success
 
 figures:         ## P19
